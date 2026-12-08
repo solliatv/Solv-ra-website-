@@ -1,54 +1,28 @@
 const stories=[
- {title:'Everyone at the Table Is Lying',genre:'Mystery',label:'SOLVÉRA ORIGINAL',desc:'A family gathering, a lifetime of secrets and one truth nobody wants revealed.',status:'Chapter 1 drafted · 30 chapters planned',featured:true},
- {title:'The Last Human Summer',genre:'Science Fiction',label:'FLAGSHIP NOVEL',desc:'When the world begins to change, one summer becomes humanity’s last chance.',status:'Chapters 4–5 available to read',reader:true},
- {title:'A Love Written in Silence',genre:'Romance',label:'ROMANCE',desc:'Two strangers discover that the quietest feelings can leave the loudest echoes.',status:'Illustrative concept'},
- {title:'The Kingdom Beneath',genre:'Fantasy',label:'FANTASY',desc:'A hidden kingdom waits beneath the world everyone thinks they know.',status:'Illustrative concept'},
- {title:'The Glass House',genre:'Mystery',label:'MYSTERY',desc:'Every room holds a secret. Every reflection tells a different story.',status:'Illustrative concept'},
- {title:'Beyond the Blue Hour',genre:'Science Fiction',label:'SCI-FI',desc:'A signal from the stars asks a question humanity is not ready to answer.',status:'Illustrative concept'}
+ {title:"The Last Human Summer",genre:"Sci-Fi",label:"SOLVÉRA ORIGINAL",desc:"In 2149, humanity has conquered almost everything — except the truth about its own memories.",status:"5 chapters available · Start from Chapter One",href:"the-last-human-summer.html",art:"summer"},
+ {title:"Everyone at the Table Is Lying",genre:"Mystery",label:"COMPLETED ORIGINAL",desc:"A family gathering. A lifetime of secrets. And one truth nobody wants revealed.",status:"30 chapters · Manuscript migration in progress",href:"#",art:"table"},
+ {title:"The Things We Never Sent",genre:"Romance",label:"EDITOR'S PICK",desc:"Some messages are written a hundred times. Some are never sent.",status:"Featured story concept",href:"#",art:"letters"},
+ {title:"A Map of Quiet Places",genre:"Drama",label:"NEW VOICE",desc:"A young woman returns home and discovers that silence has a history.",status:"Featured story concept",href:"#",art:"map"},
+ {title:"When the City Sleeps",genre:"Mystery",label:"MYSTERY",desc:"Every night, one light stays on in the building across the road.",status:"Featured story concept",href:"#",art:"city"},
+ {title:"Small Gods of Ordinary Days",genre:"Fantasy",label:"FANTASY",desc:"In a city that has forgotten its old magic, one child still remembers.",status:"Featured story concept",href:"#",art:"gods"},
+ {title:"The Girl Who Answered Tomorrow",genre:"Mystery",label:"SOLVÉRA SHELF",desc:"A mysterious story about time, connection and answers that arrive too late.",status:"Manuscript migration in progress",href:"#",art:"tomorrow"},
+ {title:"The Kingdom Beneath the Sea",genre:"Fantasy",label:"IN DEVELOPMENT",desc:"A hidden kingdom waits beneath the waves.",status:"In development",href:"#",art:"sea"}
 ];
-const grid=document.getElementById('storyGrid');const dialog=document.getElementById('storyDialog');
-function openStory(s){
- if(s.reader){window.location.href='the-last-human-summer.html';return;}
- document.getElementById('dialogGenre').textContent=s.genre+' · '+s.status;
- document.getElementById('dialogTitle').textContent=s.title;
- document.getElementById('dialogDescription').textContent=s.desc;
- const sample=document.querySelector('.sample-text');
- const note=dialog.querySelector('.muted.tiny');
- if(s.featured){
-  sample.innerHTML='';
-  const intro=document.createElement('p');intro.textContent='SOLVÉRA ORIGINALS · 012 · Lagos, Nigeria';
-  const premise=document.createElement('p');premise.textContent='Seven guests arrive at Aster House for a family gathering. An old photograph suggests there should have been eight. A name has been scratched away, and when the lights go out, someone is no longer at the table.';
-  const chapterHeading=document.createElement('h3');chapterHeading.textContent='Chapter guide';
-  const chapterList=document.createElement('ol');
-  const chapters=[['The Seventh Invitation','Chapter 1 · Drafted'],['A Place for Someone Else','Chapter 2 · Next to draft']];
-  chapters.forEach(([name,status])=>{const li=document.createElement('li');const strong=document.createElement('strong');strong.textContent=name;const small=document.createElement('small');small.textContent=' — '+status;li.append(strong,small);chapterList.append(li)});
-  const progress=document.createElement('p');progress.className='reader-progress';progress.textContent='The novel is planned as 30 full-length chapters across five acts. Chapter 1 has been drafted; Chapters 2–30 still need to be written, edited and prepared before daily publication begins.';
-  sample.append(intro,premise,chapterHeading,chapterList,progress);
-  note.textContent='The daily 9:00 PM WAT release time is planned. Publication will begin once the chapters are written and uploaded.';
- }else{
-  sample.innerHTML='';const preview=document.createElement('p');preview.textContent='This title is a concept listing. Its full manuscript has not yet been added to the SOLVÉRA library.';sample.append(preview);note.textContent='Concept listing — not a published chapter.';
- }
- dialog.showModal();
-}
-function render(filter='All'){
- grid.innerHTML='';
- stories.filter(s=>filter==='All'||s.genre===filter).forEach(s=>{
-  const card=document.createElement('article');card.className='story-card';
-  const label=document.createElement('div');label.className='card-top';label.textContent=s.label;
-  const title=document.createElement('h3');title.textContent=s.title;
-  const desc=document.createElement('p');desc.textContent=s.desc;
-  const status=document.createElement('small');status.className='muted tiny';status.textContent=s.status;
-  const btn=document.createElement('button');btn.textContent=s.reader?'Read chapters ↗':(s.featured?'Open book details ↗':'View details ↗');btn.addEventListener('click',()=>openStory(s));
-  card.append(label,title,desc,status,btn);grid.append(card);
- });
-}
-render();
-document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(b.dataset.genre)}));
-document.getElementById('themeToggle').addEventListener('click',()=>{document.body.classList.toggle('dark');document.getElementById('themeToggle').textContent=document.body.classList.contains('dark')?'☀':'☾'});
-document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
-document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
-document.getElementById('closeDialog').addEventListener('click',()=>dialog.close());
-document.getElementById('year').textContent=new Date().getFullYear();
-// SOLVERA's daily publication schedule: 21:00 Africa/Lagos (WAT), one chapter per day.
-const dailyRelease={hour:21,minute:0,timezone:'Africa/Lagos',chaptersPerDay:1};
-document.documentElement.dataset.releaseTime='21:00';
+const $=s=>document.querySelector(s);
+const readStore=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const writeStore=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+const toast=(message)=>{const el=$("#toast");if(!el)return;el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),3400)};
+let activeFilter="All";
+function renderStories(){const grid=$("#storyGrid");if(!grid)return;const q=($("#storySearch")?.value||"").toLowerCase();const filtered=stories.filter(s=>(activeFilter==="All"||s.genre===activeFilter)&&[s.title,s.genre,s.desc,s.label].join(" ").toLowerCase().includes(q));grid.innerHTML=filtered.map(s=>`<article class="story-card"><div class="cover-art ${s.art}"><span>${s.label}</span><b>${s.title}</b><small>${s.genre.toUpperCase()}</small></div><div class="story-info"><h3>${s.title}</h3><p>${s.desc}</p><small class="story-status">${s.status}</small><a class="text-button" href="${s.href}">${s.href==="#"?"Explore title":"Start reading"} ↗</a><button class="save-story" data-save="${s.title}">${readStore("solvera-saved",[]).includes(s.title)?"♥ Saved":"♡ Save to shelf"}</button></div></article>`).join("")||'<p class="empty">No stories found. Try another search or genre.</p>';const count=$("#storyCount");if(count)count.textContent=`${filtered.length.toString().padStart(2,"0")} STORIES ON THIS SHELF`;grid.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>{const a=readStore("solvera-saved",[]);const title=b.dataset.save;writeStore("solvera-saved",a.includes(title)?a.filter(x=>x!==title):[...a,title]);renderStories();toast("Your reading shelf has been updated on this device.");});}
+renderStories();
+$("#storySearch")?.addEventListener("input",renderStories);
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeFilter=b.dataset.filter;renderStories();}));
+$("#menuToggle")?.addEventListener("click",()=>$("#nav")?.classList.toggle("open"));
+document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>$("#nav")?.classList.remove("open")));
+$("#year")&&( $("#year").textContent=new Date().getFullYear());
+const modal=$("#accountModal");
+function openAccount(login=false){if(!modal)return;modal.classList.add("open");modal.setAttribute("aria-hidden","false");$("#modalTitle").innerHTML=login?"Welcome <em>back.</em>":"Join <em>SOLVÉRA.</em>";$("#modalEyebrow").textContent=login?"YOUR READING LIFE CONTINUES":"YOUR PLACE IN THE STORY";$("#modalIntro").textContent=login?"Sign in to your local preview profile.":"Create a reader profile and make yourself at home.";$("#accountSubmit").textContent=login?"Sign in ↗":"Create my account ↗";$("#password").value="";$("#accountMessage").textContent="";}
+$("#openJoin")?.addEventListener("click",()=>openAccount());$("#joinCardBtn")?.addEventListener("click",()=>openAccount());$("#openLogin")?.addEventListener("click",()=>openAccount(true));$("#loginCardBtn")?.addEventListener("click",()=>openAccount(true));
+$("#closeModal")?.addEventListener("click",()=>{modal.classList.remove("open");modal.setAttribute("aria-hidden","true")});
+modal?.addEventListener("click",e=>{if(e.target===modal)$("#closeModal").click()});
+$("#accountForm")?.addEventListener("submit",e=>{e.preventDefault();const name=$("#displayName").value.trim(),email=$("#email").value.trim().toLowerCase(),password=$("#password").value,role=$("#memberRole").value;if(password.length<8)return;let users=readStore("solvera-local-users",[]);const existing=users.find(u=>u.email===email);if(existing){if(existing.password!==password){$("#accountMessage").textContent="That password doesn't match this local preview profile.";return;}writeStore("solvera-current-user",{name:existing.name,email,role:existing.role});$("#accountMessage").textContent="Welcome back, "+existing.name+"!";}else{const user={name,email,password,role};users.push(user);writeStore("solvera-local-users",users);writeStore("solvera-current-user",{name,email,role});$("#accountMessage").textContent="Your local profile is ready, "+name+"!";}setTimeout(()=>{modal.classList.remove("open");modal.setAttribute("aria-hidden","true");toast("You are signed in on this device. Shared online accounts will activate when the database is connected.");},1100);});
