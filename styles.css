@@ -4,3 +4,6 @@
 
 /* SOLVERA book detail reader */
 .sample-text h3{font:22px 'Playfair Display';margin:22px 0 10px}.sample-text ol{padding-left:22px}.sample-text li{padding:8px 0;border-bottom:1px solid var(--line)}.sample-text li small{display:block;font:11px 'DM Sans';color:var(--muted);margin-top:4px}.reader-progress{font:12px/1.7 'DM Sans';color:var(--muted);background:var(--cream);padding:14px;margin-top:18px}
+
+/* Daily chapter release announcement */
+.daily-drop{padding:34px 10vw;background:#29231f;color:#f6f1e8;display:flex;align-items:center;justify-content:space-between;gap:30px}.daily-drop .eyebrow{color:#c9b17d}.daily-drop h2{font:clamp(27px,3vw,38px) 'Playfair Display';margin:5px 0 8px}.daily-drop p:not(.eyebrow){font-size:13px;color:#d4cabb;margin:0}.drop-time{min-width:190px;border-left:1px solid #75674f;padding-left:28px;display:flex;flex-direction:column}.drop-label{font-size:9px;letter-spacing:2px;color:#c9b17d}.drop-time strong{font:42px 'Playfair Display';line-height:1.2}.drop-time span:last-child{font-size:10px;color:#d4cabb}@media(max-width:760px){.daily-drop{padding:32px 7vw;display:block}.drop-time{margin-top:22px;padding:15px 0 0;border-left:0;border-top:1px solid #75674f}.drop-time strong{font-size:36px}}
