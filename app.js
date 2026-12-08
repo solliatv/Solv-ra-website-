@@ -1,5 +1,5 @@
 const stories=[
- {title:'Everyone at the Table Is Lying',genre:'Mystery',label:'SOLVÉRA ORIGINAL',desc:'A family gathering, a lifetime of secrets and one truth nobody wants revealed.',status:'Completed manuscript'},
+ {title:'Everyone at the Table Is Lying',genre:'Mystery',label:'SOLVÉRA ORIGINAL',desc:'A family gathering, a lifetime of secrets and one truth nobody wants revealed.',status:'30-chapter novel · manuscript transfer in progress',featured:true},
  {title:'The Last Human Summer',genre:'Science Fiction',label:'FLAGSHIP NOVEL',desc:'When the world begins to change, one summer becomes humanity’s last chance.',status:'In development'},
  {title:'A Love Written in Silence',genre:'Romance',label:'ROMANCE',desc:'Two strangers discover that the quietest feelings can leave the loudest echoes.',status:'Illustrative concept'},
  {title:'The Kingdom Beneath',genre:'Fantasy',label:'FANTASY',desc:'A hidden kingdom waits beneath the world everyone thinks they know.',status:'Illustrative concept'},
@@ -7,8 +7,48 @@ const stories=[
  {title:'Beyond the Blue Hour',genre:'Science Fiction',label:'SCI-FI',desc:'A signal from the stars asks a question humanity is not ready to answer.',status:'Illustrative concept'}
 ];
 const grid=document.getElementById('storyGrid');const dialog=document.getElementById('storyDialog');
-function render(filter='All'){grid.innerHTML='';stories.filter(s=>filter==='All'||s.genre===filter).forEach(s=>{const card=document.createElement('article');card.className='story-card';const label=document.createElement('div');label.className='card-top';label.textContent=s.label;const title=document.createElement('h3');title.textContent=s.title;const desc=document.createElement('p');desc.textContent=s.desc;const status=document.createElement('small');status.className='muted tiny';status.textContent=s.status;const btn=document.createElement('button');btn.textContent='Preview story ↗';btn.addEventListener('click',()=>{document.getElementById('dialogGenre').textContent=s.genre+' · '+s.status;document.getElementById('dialogTitle').textContent=s.title;document.getElementById('dialogDescription').textContent=s.desc;dialog.showModal()});card.append(label,title,desc,status,btn);grid.append(card)})}
-render();document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(b.dataset.genre)}));
+function openStory(s){
+ document.getElementById('dialogGenre').textContent=s.genre+' · '+s.status;
+ document.getElementById('dialogTitle').textContent=s.title;
+ document.getElementById('dialogDescription').textContent=s.desc;
+ const sample=document.querySelector('.sample-text');
+ const note=dialog.querySelector('.muted.tiny');
+ if(s.featured){
+  sample.innerHTML='';
+  const intro=document.createElement('p');
+  intro.textContent='SOLVÉRA ORIGINALS · 012 · Lagos, Nigeria';
+  const premise=document.createElement('p');
+  premise.textContent='Seven guests arrive at Aster House for a family gathering. An old photograph suggests there should have been eight. A name has been scratched away, and when the lights go out, someone is no longer at the table.';
+  const chapterHeading=document.createElement('h3');chapterHeading.textContent='Chapter guide';
+  const chapterList=document.createElement('ol');
+  const chapters=[['The Seventh Invitation','Chapter 1 · Manuscript ready for transfer'],['A Place for Someone Else','Chapter 2 · In progress']];
+  chapters.forEach(([name,status])=>{const li=document.createElement('li');const strong=document.createElement('strong');strong.textContent=name;const small=document.createElement('small');small.textContent=' — '+status;li.append(strong,small);chapterList.append(li)});
+  const progress=document.createElement('p');progress.className='reader-progress';progress.textContent='This novel is planned as 30 chapters across five acts. The chapter text is being transferred into the online reader; unpublished chapters will not be shown as complete.';
+  sample.append(intro,premise,chapterHeading,chapterList,progress);
+  note.textContent='Chapter text will appear here when its manuscript file is added.';
+ }else{
+  sample.innerHTML='';
+  const preview=document.createElement('p');preview.textContent='This title is a concept listing. Its full manuscript has not yet been added to the SOLVÉRA library.';
+  sample.append(preview);note.textContent='Concept listing — not a published chapter.';
+ }
+ dialog.showModal();
+}
+function render(filter='All'){
+ grid.innerHTML='';
+ stories.filter(s=>filter==='All'||s.genre===filter).forEach(s=>{
+  const card=document.createElement('article');card.className='story-card';
+  const label=document.createElement('div');label.className='card-top';label.textContent=s.label;
+  const title=document.createElement('h3');title.textContent=s.title;
+  const desc=document.createElement('p');desc.textContent=s.desc;
+  const status=document.createElement('small');status.className='muted tiny';status.textContent=s.status;
+  const btn=document.createElement('button');btn.textContent=s.featured?'Open book details ↗':'View details ↗';btn.addEventListener('click',()=>openStory(s));
+  card.append(label,title,desc,status,btn);grid.append(card);
+ });
+}
+render();
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(b.dataset.genre)}));
 document.getElementById('themeToggle').addEventListener('click',()=>{document.body.classList.toggle('dark');document.getElementById('themeToggle').textContent=document.body.classList.contains('dark')?'☀':'☾'});
-document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
-document.getElementById('closeDialog').addEventListener('click',()=>dialog.close());document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+document.getElementById('closeDialog').addEventListener('click',()=>dialog.close());
+document.getElementById('year').textContent=new Date().getFullYear();
