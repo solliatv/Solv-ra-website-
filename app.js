@@ -52,3 +52,6 @@ document.getElementById('menuToggle').addEventListener('click',()=>document.getE
 document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
 document.getElementById('closeDialog').addEventListener('click',()=>dialog.close());
 document.getElementById('year').textContent=new Date().getFullYear();
+// SOLVERA's daily publication schedule: 21:00 Africa/Lagos (WAT), one chapter per day.
+const dailyRelease={hour:21,minute:0,timezone:'Africa/Lagos',chaptersPerDay:1};
+document.documentElement.dataset.releaseTime='21:00';
