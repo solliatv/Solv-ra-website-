@@ -1,0 +1,14 @@
+const stories=[
+ {title:'Everyone at the Table Is Lying',genre:'Mystery',label:'SOLVÉRA ORIGINAL',desc:'A family gathering, a lifetime of secrets and one truth nobody wants revealed.',status:'Completed manuscript'},
+ {title:'The Last Human Summer',genre:'Science Fiction',label:'FLAGSHIP NOVEL',desc:'When the world begins to change, one summer becomes humanity’s last chance.',status:'In development'},
+ {title:'A Love Written in Silence',genre:'Romance',label:'ROMANCE',desc:'Two strangers discover that the quietest feelings can leave the loudest echoes.',status:'Illustrative concept'},
+ {title:'The Kingdom Beneath',genre:'Fantasy',label:'FANTASY',desc:'A hidden kingdom waits beneath the world everyone thinks they know.',status:'Illustrative concept'},
+ {title:'The Glass House',genre:'Mystery',label:'MYSTERY',desc:'Every room holds a secret. Every reflection tells a different story.',status:'Illustrative concept'},
+ {title:'Beyond the Blue Hour',genre:'Science Fiction',label:'SCI-FI',desc:'A signal from the stars asks a question humanity is not ready to answer.',status:'Illustrative concept'}
+];
+const grid=document.getElementById('storyGrid');const dialog=document.getElementById('storyDialog');
+function render(filter='All'){grid.innerHTML='';stories.filter(s=>filter==='All'||s.genre===filter).forEach(s=>{const card=document.createElement('article');card.className='story-card';const label=document.createElement('div');label.className='card-top';label.textContent=s.label;const title=document.createElement('h3');title.textContent=s.title;const desc=document.createElement('p');desc.textContent=s.desc;const status=document.createElement('small');status.className='muted tiny';status.textContent=s.status;const btn=document.createElement('button');btn.textContent='Preview story ↗';btn.addEventListener('click',()=>{document.getElementById('dialogGenre').textContent=s.genre+' · '+s.status;document.getElementById('dialogTitle').textContent=s.title;document.getElementById('dialogDescription').textContent=s.desc;dialog.showModal()});card.append(label,title,desc,status,btn);grid.append(card)})}
+render();document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(b.dataset.genre)}));
+document.getElementById('themeToggle').addEventListener('click',()=>{document.body.classList.toggle('dark');document.getElementById('themeToggle').textContent=document.body.classList.contains('dark')?'☀':'☾'});
+document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+document.getElementById('closeDialog').addEventListener('click',()=>dialog.close());document.getElementById('year').textContent=new Date().getFullYear();
