@@ -49,7 +49,9 @@ $("#applyContributor")?.addEventListener("click",async()=>{
  $("#applyContributor").disabled=true;$("#applyContributor").textContent="Application sent ✓";toast("Your application has been sent.");
 });
 async function loadDrafts(){
- const {data,error}=await sb().from("stories").select("id,title,genre,synopsis,status,episodes(id,episode_number,title,content,status)").eq("author_id",user.id).order("created_at",{ascending:false});
+ let query=sb().from("stories").select("id,title,genre,synopsis,status,episodes(id,episode_number,title,content,status)").order("created_at",{ascending:false});
+ if(!isFounder)query=query.eq("author_id",user.id);
+ const {data,error}=await query;
  if(error){toast("Could not load your stories: "+errText(error));return;}
  drafts=(data||[]).map(s=>({...s,chapters:s.episodes||[]}));render();
 }
