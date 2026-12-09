@@ -39,7 +39,7 @@ async function load(){
  const queue=$("#submissionQueue");
  const [{data:apps,error:appError},{data:stories,error:storyError}]=await Promise.all([
   sb().from("contributor_applications").select("id,pen_name,email,bio,writing_sample,genres,status,created_at").eq("status","pending").order("created_at"),
-  sb().from("stories").select("id,title,slug,genre,synopsis,status,created_at,episodes(id,episode_number,title,content,status)").in("status",["draft","review","approved","published"]).order("created_at",{ascending:true})
+  sb().from("stories").select("id,title,slug,genre,synopsis,status,created_at,episodes(id,episode_number,title,content,status,scheduled_at)").in("status",["draft","review","approved","published"]).order("created_at",{ascending:true})
  ]);
  if(appError||storyError){queue.innerHTML='<div class="empty-state">The editorial queue could not load: '+esc(appError?.message||storyError?.message)+'</div>';return}
  const appCards=(apps||[]).map(a=>'<article class="submission"><span class="eyebrow">CONTRIBUTOR APPLICATION · '+new Date(a.created_at).toLocaleDateString()+'</span><h3>'+esc(a.pen_name)+'</h3><p>'+esc(a.email)+' · '+esc((a.genres||[]).join(", "))+'</p><p>'+esc(a.bio||"")+'</p><label>Writing sample<textarea rows="5" readonly>'+esc(a.writing_sample||"")+'</textarea></label><div class="editor-actions"><button data-app="declined" data-id="'+a.id+'">Decline</button><button data-app="approved" data-id="'+a.id+'">Approve contributor</button></div></article>').join("");
