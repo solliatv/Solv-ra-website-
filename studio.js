@@ -43,11 +43,12 @@ async function load(){
  ]);
  if(appError||storyError){queue.innerHTML='<div class="empty-state">The editorial queue could not load: '+esc(appError?.message||storyError?.message)+'</div>';return}
  const appCards=(apps||[]).map(a=>'<article class="submission"><span class="eyebrow">CONTRIBUTOR APPLICATION · '+new Date(a.created_at).toLocaleDateString()+'</span><h3>'+esc(a.pen_name)+'</h3><p>'+esc(a.email)+' · '+esc((a.genres||[]).join(", "))+'</p><p>'+esc(a.bio||"")+'</p><label>Writing sample<textarea rows="5" readonly>'+esc(a.writing_sample||"")+'</textarea></label><div class="editor-actions"><button data-app="declined" data-id="'+a.id+'">Decline</button><button data-app="approved" data-id="'+a.id+'">Approve contributor</button></div></article>').join("");
- const storyCards=(stories||[]).map(s=>'<article class="submission"><span class="eyebrow">'+esc(s.status.toUpperCase())+' · '+esc(s.genre)+'</span><h3>'+esc(s.title)+'</h3><p>'+esc(s.synopsis||"No synopsis provided.")+'</p><div class="manuscript-preview">'+((s.episodes||[]).length?(s.episodes||[]).sort((a,b)=>a.episode_number-b.episode_number).map(ep=>'<h4>Chapter '+ep.episode_number+': '+esc(ep.title)+' · '+esc(ep.status)+'</h4><p>'+esc(ep.content)+'</p><div class="chapter-control"><span>Chapter '+ep.episode_number+' · '+esc(ep.status)+'</span><button data-episode="'+ep.id+'" data-episode-status="'+(ep.status==="published"?"draft":"published")+'">'+(ep.status==="published"?"Unpublish chapter":"Publish chapter ↗")+'</button></div>').join(""):"No chapters have been saved yet.")+'</div><div class="editor-actions"><button data-story="draft" data-id="'+s.id+'">Return to draft</button><button data-story="approved" data-id="'+s.id+'">Approve story</button><button data-story="published" data-id="'+s.id+'">Publish story ↗</button><a class="quiet-link" href="write.html">Open Writer Space →</a></div><p class="side-copy">Public reader link: <a href="story.html?slug='+encodeURIComponent(s.slug)+'">Open story page</a></p></article>').join("");
+ const storyCards=(stories||[]).map(s=>'<article class="submission"><span class="eyebrow">'+esc(s.status.toUpperCase())+' · '+esc(s.genre)+'</span><h3>'+esc(s.title)+'</h3><p>'+esc(s.synopsis||"No synopsis provided.")+'</p><div class="manuscript-preview">'+((s.episodes||[]).length?(s.episodes||[]).sort((a,b)=>a.episode_number-b.episode_number).map(ep=>'<h4>Chapter '+ep.episode_number+': '+esc(ep.title)+' · '+esc(ep.status)+'</h4><p>'+esc(ep.content)+'</p><div class="chapter-control"><span>Chapter '+ep.episode_number+' · '+esc(ep.status)+(ep.scheduled_at?' · Scheduled '+new Date(ep.scheduled_at).toLocaleString():'')+'</span><button data-episode="'+ep.id+'" data-episode-status="'+(ep.status==="published"?"draft":"published")+'">'+(ep.status==="published"?"Unpublish chapter":"Publish now ↗")+'</button><input type="datetime-local" aria-label="Schedule chapter release" data-schedule-input="'+ep.id+'"><button data-schedule="'+ep.id+'">Schedule release ↗</button></div>').join(""):"No chapters have been saved yet.")+'</div><div class="editor-actions"><button data-story="draft" data-id="'+s.id+'">Return to draft</button><button data-story="approved" data-id="'+s.id+'">Approve story</button><button data-story="published" data-id="'+s.id+'">Publish story ↗</button><a class="quiet-link" href="write.html">Open Writer Space →</a></div><p class="side-copy">Public reader link: <a href="story.html?slug='+encodeURIComponent(s.slug)+'">Open story page</a></p></article>').join("");
  queue.innerHTML=(appCards+storyCards)||'<div class="empty-state">The editorial queue is clear. New contributor applications and story submissions will appear here.</div>';
  queue.querySelectorAll("[data-story]").forEach(b=>b.onclick=()=>updateStory(b.dataset.id,b.dataset.story));
  queue.querySelectorAll("[data-app]").forEach(b=>b.onclick=()=>updateApplication(b.dataset.id,b.dataset.app));
  queue.querySelectorAll("[data-episode]").forEach(b=>b.onclick=()=>updateEpisode(b.dataset.episode,b.dataset.episodeStatus));
+ queue.querySelectorAll("[data-schedule]").forEach(b=>b.onclick=()=>scheduleEpisode(b.dataset.schedule));
 }
 async function updateStory(id,status){
  if(!founder)return;
@@ -62,6 +63,16 @@ async function updateEpisode(id,status){
  const {error}=await sb().from("episodes").update({status}).eq("id",id);
  if(error){toast("Chapter update failed: "+error.message);return}
  await load();toast(status==="published"?"Chapter is now live in the reader.":"Chapter unpublished.");
+}
+async function scheduleEpisode(id){
+ if(!founder)return;
+ const input=queue.querySelector('[data-schedule-input="'+id+'"]');
+ if(!input||!input.value){toast("Choose a release date and time first.");return;}
+ const release=new Date(input.value);
+ if(Number.isNaN(release.getTime())||release<=new Date()){toast("Choose a future release time.");return;}
+ const {error}=await sb().from("episodes").update({scheduled_at:release.toISOString(),status:"approved"}).eq("id",id);
+ if(error){toast("Chapter schedule failed: "+error.message);return;}
+ await load();toast("Chapter scheduled. It will publish automatically at the selected time.");
 }
 async function updateApplication(id,status){
  if(!founder)return;
