@@ -228,7 +228,7 @@ if(window.solveraSupabase){refreshAuth();}
  const levels=[{name:"Curious Beginner",min:0},{name:"Page Explorer",min:100},{name:"Story Seeker",min:250},{name:"Plot Enthusiast",min:500},{name:"SOLVÉRA Regular",min:900},{name:"Legend in the Library",min:1500}];
  const badgeInfo=[["first","✦ First steps","Earn your first 25 XP"],["word","✍ Word wizard","Solve a word scramble"],["streak","🔥 Three-day spark","Check in three days in a row"],["explorer","🧭 Curious explorer","Complete three activities"]];
  const $=s=>document.querySelector(s);
- function save(){localStorage.setItem(KEY,JSON.stringify(state));render();}
+ function save(){localStorage.setItem(KEY,JSON.stringify(state));render();window.solveraSyncPassport?.();}
  function award(points,activity){state.xp+=points;state.activities++;state.history.push({day:today(),activity});state.history=state.history.slice(-30);if(state.xp>=25&&!state.earned.includes("first"))state.earned.push("first");if(state.activities>=3&&!state.earned.includes("explorer"))state.earned.push("explorer");save();}
  window.solveraAwardXP=(points,activity)=>award(points,activity||"A little adventure");
  function render(){
