@@ -37,3 +37,29 @@ $("#closeModal")?.addEventListener("click",()=>{modal.classList.remove("open");m
 $("#accountForm")?.addEventListener("submit",async e=>{e.preventDefault();const name=$("#displayName").value.trim(),email=$("#email").value.trim().toLowerCase(),password=$("#password").value,role=$("#memberRole").value;const client=window.solveraSupabase;if(!client){$("#accountMessage").textContent="The account service is still loading. Refresh and try again.";return;}if(password.length<8){$("#accountMessage").textContent="Use a password with at least 8 characters.";return;}const submit=$("#accountSubmit");submit.disabled=true;submit.textContent="Please wait…";try{if(authMode==="signup"){const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:name,requested_role:role}}});if(error)throw error;if(data.session){$("#accountMessage").textContent="Your account is ready. Welcome to SOLVÉRA!";}else{$("#accountMessage").textContent="Check your email for a confirmation link, then sign in here.";return;}}else{const {error}=await client.auth.signInWithPassword({email,password});if(error)throw error;$("#accountMessage").textContent="Welcome back to SOLVÉRA!";}await refreshAuth();setTimeout(()=>{$("#closeModal").click();toast("You're signed in to SOLVÉRA.");},900);}catch(err){$("#accountMessage").textContent=err.message||"We couldn't complete that request. Please try again.";}finally{submit.disabled=false;submit.textContent=authMode==="login"?"Sign in ↗":"Create my account ↗";}});
 async function refreshAuth(){const client=window.solveraSupabase;if(!client)return;const {data:{user}}=await client.auth.getUser();const login=$("#openLogin");if(login){login.textContent=user?(user.user_metadata?.display_name||user.email?.split("@")[0]||"My account"):"Sign in";login.onclick=()=>{if(user){location.href="account.html";return;}openAccount(true);};}const join=$("#openJoin");if(join&&user){join.textContent="My SOLVÉRA ✓";join.onclick=()=>location.href="account.html";}const nav=$("#nav");if(nav&&user&&!nav.querySelector("[data-founder-link]")){client.from("solvera_founders").select("user_id").eq("user_id",user.id).maybeSingle().then(({data})=>{if(data){const a=document.createElement("a");a.href="studio.html";a.textContent="Founder Studio";a.dataset.founderLink="true";nav.append(a);}});}}
 if(window.solveraSupabase){refreshAuth();}
+
+/* SOLVERA PLAYGROUND: small client-side activities */
+(()=>{
+ const prompts=[
+ "Your character receives a message from someone who disappeared ten years ago.",
+ "Two enemies are trapped in a lift. One of them knows the other's biggest secret.",
+ "At 2:17 AM, every phone in the city receives the same photograph.",
+ "Your quiet neighbour leaves you a key and says, 'Only use it when you hear singing.'",
+ "A character discovers their diary has tomorrow's date on every page."
+ ];
+ const roles=[
+ ["The mastermind","You notice details, connect clues and are always three steps ahead."],
+ ["The heart of the story","You bring people together and make even the hardest moments matter."],
+ ["The wild card","Nobody can predict you. Your choices keep the plot alive."],
+ ["The quiet observer","You listen, notice everything and know more than you let on."]
+ ];
+ const area=document.querySelector("#quizArea"),start=document.querySelector("#startQuiz");
+ let step=0,answers=[];
+ const questions=[["A friend is in trouble. You…",["Make a plan","Stay by their side","Do something unexpected","Watch carefully first"]],["A mystery appears. You…",["Collect every clue","Ask who might be hurt","Follow your instinct","Listen for what isn't said"]]];
+ function renderQuiz(){if(!area)return;if(step>=questions.length){const idx=answers.reduce((a,b)=>a+b,0)%roles.length;area.innerHTML="<strong>"+roles[idx][0]+"</strong><p>"+roles[idx][1]+"</p><button type='button' class='outline-button' id='retryQuiz'>Play again</button>";document.querySelector("#retryQuiz")?.addEventListener("click",()=>{step=0;answers=[];renderQuiz()});return;}const [q,opts]=questions[step];area.innerHTML="<strong>"+q+"</strong><div class='quiz-options'>"+opts.map((o,i)=>"<button type='button' data-answer='"+i+"'>"+o+"</button>").join("")+"</div><small>QUESTION "+(step+1)+" OF "+questions.length+"</small>";area.querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>{answers.push(Number(b.dataset.answer));step++;renderQuiz()}));}
+ start?.addEventListener("click",()=>{step=0;answers=[];renderQuiz()});
+ document.querySelector("#newPrompt")?.addEventListener("click",()=>{const el=document.querySelector("#writingPrompt");if(el){let next=prompts[Math.floor(Math.random()*prompts.length)];while(prompts.length>1&&next===el.textContent)next=prompts[Math.floor(Math.random()*prompts.length)];el.textContent=next;}});
+ const status=document.querySelector("#challengeStatus"),done=document.querySelector("#completeChallenge"),key="solvera-challenge-"+new Date().toLocaleDateString("en-CA");
+ if(localStorage.getItem(key)){if(status)status.textContent="Challenge completed today. Come back tomorrow for another!";if(done)done.disabled=true;}
+ done?.addEventListener("click",()=>{localStorage.setItem(key,"1");if(status)status.textContent="Lovely! Today's challenge is complete. ✨";done.disabled=true;});
+})();
