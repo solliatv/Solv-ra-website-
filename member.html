@@ -53,6 +53,19 @@
     '<p class="member-privacy-note">🔒 Their reading activity stays private. Always.</p>'+
    '</section>'+
    '<section class="member-shelf member-shelf-v2"><div class="member-shelf-icon">✧</div><p class="eyebrow">A LITTLE DISCOVERY CORNER</p><h2>Find your next <em>favourite.</em></h2><p>Explore stories and recommendations at your own pace. SOLVÉRA never displays another reader’s current books, chapters or reading history on their profile.</p><a class="text-link" href="index.html#discover">Explore the library ↗</a></section>';
+
+  const badgeSection=document.createElement("section");
+  badgeSection.className="member-shelf member-shelf-v2 member-earned-badges";
+  badgeSection.innerHTML='<p class="eyebrow">LITTLE WINS, BIG READER ENERGY</p><h2>Their <em>earned badges.</em></h2><p>Achievements they have unlocked around the SOLVÉRA community. Their reading history remains private.</p><div id="publicReaderBadges" class="public-reader-badges"><span>Loading badges…</span></div>';
+  root.appendChild(badgeSection);
+  const {data:badgeRows}=await sb.from("reader_badges").select("badge_key,earned_at,reader_badge_catalog(title,description,icon)").eq("user_id",p.id).order("earned_at",{ascending:true});
+  const badgeTarget=document.querySelector("#publicReaderBadges");
+  badgeTarget.innerHTML=(badgeRows||[]).map(row=>{
+   const b=row.reader_badge_catalog;
+   if(!b)return "";
+   return '<article class="public-reader-badge"><span class="public-reader-badge-icon">'+esc(b.icon)+'</span><span><strong>'+esc(b.title)+'</strong><small>'+esc(b.description)+'</small></span></article>';
+  }).join("")||'<span class="member-no-genres">Their first SOLVÉRA achievement is still waiting to be unlocked.</span>';
+
   const follow=document.querySelector("#followButton");
   if(follow)follow.addEventListener("click",async()=>{
    follow.disabled=true;follow.textContent="One moment…";
