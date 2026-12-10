@@ -67,7 +67,7 @@
   }).join("")||'<span class="member-no-genres">Their first SOLVÉRA achievement is still waiting to be unlocked.</span>';
 
 
-  const {data:publicStreak}=await sb.from("reader_streaks").select("current_streak,longest_streak").eq("user_id",p.id).maybeSingle();
+  const {data:publicStreak}=p.share_streak_stats?await sb.from("reader_streaks").select("current_streak,longest_streak").eq("user_id",p.id).maybeSingle():{data:null};
   if(publicStreak){
    const streakCard=document.createElement("section");
    streakCard.className="member-shelf member-shelf-v2 member-public-streak";
