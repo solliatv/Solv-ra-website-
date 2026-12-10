@@ -313,3 +313,45 @@ if(window.solveraSupabase){refreshAuth();}
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync();});
  sync();
 })();
+
+
+/* MIDNIGHT ROOM — account-authenticated submissions, pseudonymous public display, user reporting */
+(()=>{
+ const client=window.solveraSupabase;if(!client)return;
+ const $=s=>document.querySelector(s),escapeHTML=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const feed=$("#midnightFeed"),form=$("#midnightForm");if(!feed||!form)return;
+ const notice=(msg)=>{const e=$("#midnightNotice");if(e)e.textContent=msg;};
+ const load=async()=>{
+  feed.innerHTML='<p class="midnight-empty">A little moonlight, please…</p>';
+  const {data:{user}}=await client.auth.getUser();
+  if(!user){feed.innerHTML='<p class="midnight-empty">The room is quiet. Sign in to join the conversation. 💜</p>';notice("Sign in to submit a thought. Your public post will use a room nickname.");return;}
+  const {data,error}=await client.from("midnight_posts").select("id,topic,body,created_at").eq("status","published").order("created_at",{ascending:false}).limit(40);
+  if(error){feed.innerHTML='<p class="midnight-empty">The room is taking a little break. Please refresh shortly.</p>';console.warn("Midnight Room:",error.message);return;}
+  if(!data?.length){feed.innerHTML='<p class="midnight-empty">Nothing on the wall just yet. Leave the first little thought. ☾</p>';return;}
+  feed.innerHTML=data.map((p,i)=>'<article class="midnight-post" data-midnight-post="'+p.id+'"><div class="midnight-post-meta"><span class="midnight-avatar">☾</span><div><b>Room voice '+String(data.length-i).padStart(2,"0")+'</b><small>'+escapeHTML(p.topic)+' · '+new Date(p.created_at).toLocaleDateString()+'</small></div><button class="midnight-report" type="button" data-midnight-report="'+p.id+'">Report</button></div><p>'+escapeHTML(p.body)+'</p></article>').join("");
+  feed.querySelectorAll("[data-midnight-report]").forEach(b=>b.addEventListener("click",async()=>{
+   const reason=prompt("Why are you reporting this post? Type: harassment, hate, sexual content, spam, or other.");
+   if(!reason)return;
+   const map={"harassment":"Harassment or bullying","hate":"Hate or discrimination","sexual":"Sexual or graphic content","spam":"Spam or scam","other":"Other safety concern"};
+   const normalized=map[reason.trim().toLowerCase()];
+   if(!normalized){notice("Please use harassment, hate, sexual content, spam or other.");return;}
+   const {error}=await client.from("midnight_reports").insert({post_id:b.dataset.midnightReport,reporter_id:user.id,reason:normalized});
+   notice(error?(error.code==="23505"?"You've already reported this post.":"Couldn't submit the report. Please try again."):"Report received. Thank you for helping keep the room safe.");
+  }));
+ };
+ $("#midnightBody")?.addEventListener("input",e=>{ $("#midnightCount").textContent=e.target.value.length;});
+ form.addEventListener("submit",async e=>{
+  e.preventDefault();const {data:{user}}=await client.auth.getUser();
+  if(!user){notice("Please sign in before submitting a thought.");return;}
+  const body=$("#midnightBody").value.trim(),topic=$("#midnightTopic").value,button=$("#midnightSubmit");
+  if(body.length<3){notice("Write at least three characters first.");return;}
+  button.disabled=true;button.textContent="Sending…";
+  const {error}=await client.from("midnight_posts").insert({author_id:user.id,topic,body});
+  button.disabled=false;button.textContent="Send to the Room ↗";
+  if(error){notice(error.message||"Your thought couldn't be sent. Try again.");return;}
+  form.reset();$("#midnightCount").textContent="0";notice("Your thought has been sent for review. It will appear after approval. ☾");await load();
+ });
+ $("#midnightRefresh")?.addEventListener("click",load);
+ window.addEventListener("solvera-auth-changed",load);
+ load();
+})();
