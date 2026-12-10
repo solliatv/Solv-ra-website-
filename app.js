@@ -24,6 +24,54 @@ async function loadPublishedStories(){
  stories=[...stories,...live];renderStories();
 }
 loadPublishedStories();
+
+/* Personal bookshelf: local saved previews plus account bookmarks */
+(()=>{
+ const grid=$("#savedShelfGrid"),count=$("#shelfCount"),note=$("#shelfNote");
+ if(!grid)return;
+ const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ async function renderShelf(){
+  const client=window.solveraSupabase;let saved=[];
+  const local=readStore("solvera-saved",[]);
+  if(client){
+   try{
+    const {data:{user}}=await client.auth.getUser();
+    if(user){
+     const {data,error}=await client.from("bookmarks").select("story:stories(title,slug,genre)").eq("user_id",user.id);
+     if(error)throw error;
+     saved=(data||[]).map(row=>row.story).filter(Boolean);
+     note.textContent="Your saved stories from your SOLVÉRA account.";
+    }else{
+     saved=local.map(title=>({title,slug:"",genre:"Saved locally"}));
+     note.textContent="Sign in to sync your saved stories across devices.";
+    }
+   }catch(error){console.warn("Could not load account shelf:",error);saved=local.map(title=>({title,slug:"",genre:"Saved locally"}));note.textContent="Showing stories saved on this device.";
+   }
+  }else{
+   saved=local.map(title=>({title,slug:"",genre:"Saved locally"}));
+   note.textContent="Saved on this device. Sign in when you're ready to sync.";
+  }
+  const unique=[...new Map(saved.map(s=>[s.title,s])).values()];
+  count.textContent=unique.length+" saved stor"+(unique.length===1?"y":"ies");
+  if(!unique.length){grid.innerHTML='<div class="shelf-empty"><span>♡</span><h3>Your shelf is waiting.</h3><p>Tap “Save to shelf” on any story you love and it will appear here.</p><a class="button" href="#library">Explore the library ↗</a></div>';return;}
+  grid.innerHTML=unique.map(s=>{
+   const story=stories.find(x=>x.title===s.title)||{};
+   const href=s.slug?"story.html?slug="+encodeURIComponent(s.slug):(story.href&&story.href!=="#"?story.href:"#library");
+   return '<article class="saved-book"><div class="saved-book-cover '+escapeHTML(story.art||"summer")+'"><span>YOUR SHELF</span><strong>'+escapeHTML(s.title)+'</strong><small>'+escapeHTML(s.genre||story.genre||"STORY")+'</small></div><div class="saved-book-info"><h3>'+escapeHTML(s.title)+'</h3><p>'+escapeHTML(story.desc||"A story you've chosen to keep close.")+'</p><a class="text-button" href="'+escapeHTML(href)+'">Open story ↗</a><button class="remove-saved" data-remove-saved="'+escapeHTML(s.title)+'">Remove from shelf</button></div></article>';
+  }).join("");
+  grid.querySelectorAll("[data-remove-saved]").forEach(button=>button.addEventListener("click",async()=>{
+   const title=button.dataset.removeSaved;
+   const next=readStore("solvera-saved",[]).filter(x=>x!==title);writeStore("solvera-saved",next);
+   if(client){try{const {data:{user}}=await client.auth.getUser();if(user){const story=stories.find(x=>x.title===title);const slug=story?.slug||(story?.href==="the-last-human-summer.html"?"the-last-human-summer":"");if(slug){const {data:record}=await client.from("stories").select("id").eq("slug",slug).maybeSingle();if(record)await client.from("bookmarks").delete().eq("user_id",user.id).eq("story_id",record.id);}}}catch(error){console.warn("Bookmark removal:",error);}}
+   renderStories();renderShelf();toast("Removed from your shelf.");
+  }));
+ }
+ $("#refreshShelf")?.addEventListener("click",renderShelf);
+ document.addEventListener("click",event=>{if(event.target.closest("[data-save]"))setTimeout(renderShelf,500);});
+ window.addEventListener("solvera-auth-changed",renderShelf);
+ renderShelf();
+})();
+
 $("#storySearch")?.addEventListener("input",renderStories);
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeFilter=b.dataset.filter;renderStories();}));
 $("#menuToggle")?.addEventListener("click",()=>$("#nav")?.classList.toggle("open"));
