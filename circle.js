@@ -46,8 +46,42 @@ async function report(id){if(!currentUser){toast("Sign in to report a concern.")
 $("#threadSearch").oninput=render;$("#threadFilter").onchange=render;
 $("#publishPost").onclick=async()=>{if(!currentUser){toast("Please sign in from the homepage before posting.");return;}const title=$("#postTitle").value.trim(),body=$("#postBody").value.trim();if(!title||!body){toast("Add a title and your thought first.");return;}const storyName=$("#postStory").value;let story_id=null;if(storyName!=="General reading chat"){const {data}=await sb().from("stories").select("id").eq("slug",storyName==="The Last Human Summer"?"the-last-human-summer":"everyone-at-the-table-is-lying").maybeSingle();story_id=data?.id||null;}const {error}=await sb().from("discussions").insert({author_id:currentUser.id,story_id,title,body,spoiler_level:$("#postSpoiler").checked?"contains_spoilers":"none",post_type:$("#postKind")?.value||"discussion",visibility:$("#postVisibility")?.value||"public"});if(error){toast(error.message);return;}$("#postTitle").value=$("#postBody").value="";$("#postSpoiler").checked=false;await loadPosts();toast("Your conversation is live in The Circle.");};
 $("#createGroup")?.addEventListener("click",async()=>{if(!currentUser){toast("Sign in to create a reading circle.");return;}const name=$("#newGroupName").value.trim(),topic=$("#newGroupTopic").value.trim(),description=$("#newGroupDescription").value.trim();if(!name||!topic){toast("Add a circle name and reading topic.");return;}const slug=name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Math.random().toString(36).slice(2,5);const {error}=await sb().from("reading_groups").insert({name,slug,topic,description,created_by:currentUser.id,is_public:true});if(error){toast(error.message);return;}$("#newGroupName").value=$("#newGroupTopic").value=$("#newGroupDescription").value="";await loadGroups();toast("Your reading circle is now open.");});
-(async()=>{if(!sb()){toast("Community service unavailable. Refresh this page.");return;}await getUser();await Promise.all([loadGroups(),loadPosts(),loadActivity()]);await loadReaderDiscovery();sb().channel("solvera-circle-live").on("postgres_changes",{event:"*",schema:"public",table:"discussions"},loadPosts).on("postgres_changes",{event:"*",schema:"public",table:"comments"},loadPosts).on("postgres_changes",{event:"*",schema:"public",table:"discussion_reactions"},loadActivity).subscribe();})();
+(async()=>{if(!sb()){toast("Community service unavailable. Refresh this page.");return;}await getUser();await Promise.all([loadGroups(),loadPosts(),loadActivity(),loadReaderDiscovery(),loadDailyPlayground()]);sb().channel("solvera-circle-live").on("postgres_changes",{event:"*",schema:"public",table:"discussions"},loadPosts).on("postgres_changes",{event:"*",schema:"public",table:"comments"},loadPosts).on("postgres_changes",{event:"*",schema:"public",table:"discussion_reactions"},loadActivity).subscribe();})();
 
+
+
+/* SOLVÉRA DAILY PLAYGROUND — one fair, server-validated challenge per Lagos day */
+async function loadDailyPlayground(){
+ const root=$("#dailyChallengeContent"),board=$("#challengeLeaderboard");if(!root)return;
+ if(!currentUser){root.innerHTML='<div class="challenge-signin"><p>💜 Sign in to play, collect points and join the weekly leaderboard.</p><a class="text-button" href="index.html#join">Join SOLVÉRA ↗</a></div>';board.innerHTML='<p class="side-copy">Sign in to see this week’s friendly leaderboard.</p>';return;}
+ const now=new Date(),lagos=new Date(now.toLocaleString("en-US",{timeZone:"Africa/Lagos"})),dow=lagos.getDay(),today=lagos.getFullYear()+"-"+String(lagos.getMonth()+1).padStart(2,"0")+"-"+String(lagos.getDate()).padStart(2,"0");
+ const [{data:challenge,error},{data:entries,error:entryError}]=await Promise.all([
+  sb().from("daily_challenges").select("challenge_key,title,prompt,options,points,day_of_week").eq("day_of_week",dow).eq("is_active",true).maybeSingle(),
+  sb().from("challenge_entries").select("challenge_key,answer,is_correct,points_awarded,challenge_date").eq("user_id",currentUser.id).eq("challenge_date",today)
+ ]);
+ if(error||entryError){root.innerHTML='<p class="side-copy">Today’s challenge is taking a little break. Please refresh shortly.</p>';return;}
+ if(!challenge){root.innerHTML='<p class="side-copy">A fresh challenge is on its way. Come back soon!</p>';return;}
+ const played=(entries||[]).find(x=>x.challenge_key===challenge.challenge_key);
+ root.innerHTML='<div class="challenge-stamp">TODAY’S MINI CHALLENGE · +'+Number(challenge.points)+' POINTS</div><h3>'+esc(challenge.title)+'</h3><p class="challenge-question">'+esc(challenge.prompt)+'</p><div class="challenge-answers">'+(challenge.options||[]).map((o,i)=>'<button type="button" data-challenge-answer="'+i+'" '+(played?'disabled':'')+'>'+esc(o)+'</button>').join('')+'</div><div class="challenge-feedback" id="challengeFeedback" aria-live="polite">'+(played?(played.is_correct?'✨ You got it! +'+played.points_awarded+' points earned.':'💜 Lovely try. There’s a new challenge tomorrow.'):'Choose your answer. You get one attempt each day.')+'</div>';
+ if(!played)root.querySelectorAll("[data-challenge-answer]").forEach(button=>button.addEventListener("click",async()=>{
+  root.querySelectorAll("[data-challenge-answer]").forEach(b=>b.disabled=true);
+  const answer=challenge.options[Number(button.dataset.challengeAnswer)];
+  const feedback=$("#challengeFeedback");feedback.textContent="Checking your answer…";
+  const {data,error}=await sb().rpc("submit_daily_challenge",{p_challenge_key:challenge.challenge_key,p_answer:answer});
+  if(error){feedback.textContent=error.message||"We couldn't save that answer. Please refresh.";root.querySelectorAll("[data-challenge-answer]").forEach(b=>b.disabled=false);return;}
+  button.classList.add(data.correct?"is-correct":"is-incorrect");
+  feedback.textContent=data.correct?"✨ "+data.message+" +"+data.points+" points!": "💜 "+data.message;
+  await loadChallengeLeaderboard();
+ }));
+ await loadChallengeLeaderboard();
+}
+async function loadChallengeLeaderboard(){
+ const root=$("#challengeLeaderboard");if(!root||!currentUser)return;
+ const {data,error}=await sb().rpc("get_weekly_challenge_leaderboard");
+ if(error){root.innerHTML='<p class="side-copy">The leaderboard could not load right now.</p>';return;}
+ if(!data?.length){root.innerHTML='<p class="side-copy">No points on the board yet. Be the first to play! 💜</p>';return;}
+ root.innerHTML=data.map(row=>'<div class="challenge-leader-row"><span class="challenge-rank">'+(row.rank===1?'👑':row.rank===2?'🥈':row.rank===3?'🥉':'#'+row.rank)+'</span><span class="challenge-player-avatar">'+esc(row.avatar_emoji||'💜')+'</span><span class="challenge-player-name"><b>'+esc(row.display_name||'SOLVÉRA reader')+'</b><small>@'+esc(row.username||'reader')+'</small></span><strong>'+Number(row.points)+' <small>pts</small></strong></div>').join("");
+}
 
 /* The Circle: lightweight daily icebreakers and a local community poll */
 (()=>{
