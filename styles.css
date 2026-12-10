@@ -402,3 +402,8 @@ footer .brand span{color:#cbb9ff}
 .member-shelf h2{font:26px 'Playfair Display'}
 .member-not-found{text-align:center;padding:60px 20px}
 @media(max-width:560px){.genre-options{grid-template-columns:1fr 1fr}.member-stats{gap:16px}}
+
+/* Reader privacy controls */
+.privacy-note{background:#f3efff;border:1px solid #e5daf8;border-radius:14px;padding:14px 16px;margin:16px 0}
+.privacy-note strong{font-size:13px;color:#4c2b9a}
+.privacy-note p{font-size:12px;line-height:1.65;color:var(--muted);margin:6px 0 0}
