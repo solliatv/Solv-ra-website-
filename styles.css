@@ -150,3 +150,21 @@ footer{background:#09080e;color:#f7f3ff;border-top:1px solid #30263d}
 .chapter-control button,.editor-actions button{border-radius:999px}
 .cover-art{border-radius:12px}
 @media(max-width:600px){.hero{padding-top:48px}.hero h1{letter-spacing:-2px}.story-grid,.upcoming-grid{gap:14px}.story-card{min-height:245px}.announcement{padding:8px 12px}.topbar nav{background:#171321}}
+
+
+/* SOLVÉRA brand colour balance: purple leads, neutrals breathe */
+:root{--solvera-purple:#7952d6;--solvera-lilac:#c5a4ff;--solvera-ink:#171321;--solvera-soft:#f4f0fa;--solvera-pink:#ff8fb5}
+.brand span,.eyebrow,.drop-time strong,.feature-meta strong{color:var(--solvera-lilac)}
+.button,.filter.active,.filter:hover{background:var(--solvera-purple);border-color:var(--solvera-purple);color:#fff}
+.button:hover{background:#916ce8;color:#fff}
+.announcement,.ticker{background:var(--solvera-purple);color:#fff}
+.announcement a{color:#fff}
+.hero{background:radial-gradient(ellipse at 82% 28%,#513783 0,transparent 39%),radial-gradient(ellipse at 12% 85%,#29214a 0,transparent 35%),#100e18}
+.hero-book{background:linear-gradient(145deg,#9a78e8,#52358a 62%,#241b35)}
+.feature-visual{background:radial-gradient(circle at 50% 45%,#9b7ae7,#34234f 72%)}
+.circle-promo{background:linear-gradient(125deg,#6944ad,#21172e)}
+.story-card:nth-child(2){background:linear-gradient(155deg,#302442,#17131f)}
+.story-card:nth-child(3){background:linear-gradient(155deg,#1d2d35,#17131f)}
+.story-card button,.story-info .text-button{color:var(--solvera-lilac);border-color:var(--solvera-lilac)}
+.topbar nav a:hover,footer a:hover{color:var(--solvera-lilac)}
+.hero h1 em,.about h2 em,.feature-copy h2 em,.circle-heading h2 em,.join-section h2 em{color:var(--solvera-pink)}
