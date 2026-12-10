@@ -234,3 +234,77 @@ footer{background:#09080e;color:#f7f3ff;border-top:1px solid #30263d}
 .circle-poll-options button:hover,.circle-poll-options button.voted{background:#7952d6;border-color:#c5a4ff}
 .circle-poll-options button:disabled{opacity:1;cursor:default}
 .poll-result{font-size:12px;color:#c5a4ff;min-height:20px}
+
+
+/* SOLVÉRA 2026 — youthful lavender signature system */
+:root{
+ --purple:#7650d8;--purple-deep:#4c2b9a;--lilac:#eee8ff;--lavender:#d8c9ff;
+ --ink:#211b2c;--paper:#faf8ff;--cream:#f0ebfa;--gold:#c9a9f5;
+ --sage:#8170a6;--line:#e4dcf2;--white:#fff;
+ --muted:#756d82;--card-shadow:0 14px 36px rgba(76,43,154,.08);
+}
+body{background:var(--paper);color:var(--ink)}
+.announcement{background:var(--purple-deep);color:#fff;letter-spacing:1.25px}
+.announcement a{color:#fff}
+.live-dot{background:#b8f1d4;box-shadow:0 0 0 3px #b8f1d42b}
+.topbar{background:#211b2c;color:#fff}
+.brand span{color:#cbb9ff}
+.topbar nav a:hover,footer a:hover{color:#cbb9ff}
+.small-join{background:var(--purple);border-color:var(--purple);color:#fff;border-radius:999px;padding:12px 18px}
+.text-btn{color:#f7f2ff}
+.hero{background:radial-gradient(ellipse at 82% 35%,#e6dcff 0,transparent 44%),linear-gradient(120deg,#faf8ff,#f3edff 58%,#fff)}
+.hero h1 em,.circle-heading h2 em,.voices h2 em,.join-section h2 em,.about h2 em{color:var(--purple)}
+.hero .lead{color:#6f667d}
+.hero .button,.button{background:var(--purple);color:#fff;border-radius:999px;padding:14px 22px;box-shadow:0 8px 20px rgba(118,80,216,.18);transition:transform .18s,box-shadow .18s,background .18s}
+.hero .button:hover,.button:hover{background:var(--purple-deep);transform:translateY(-2px);box-shadow:0 12px 25px rgba(76,43,154,.2)}
+.quiet-link{border-color:#a78be9;color:var(--purple-deep)}
+.ticker{background:#eee8ff;color:var(--purple-deep)}
+.daily-drop{background:#282033;color:#fff}
+.daily-drop .eyebrow,.drop-time span,.drop-time small{color:#cbb9ff}
+.drop-time{border-color:#594875}
+.library-tools .searchbox{border-radius:999px;background:#fff;border-color:#e2d9f2}
+.searchbox input{color:var(--ink)}
+.filter{border-radius:999px;border-color:#ded4f0;background:#fff}
+.filter.active,.filter:hover{background:var(--purple);border-color:var(--purple);color:#fff}
+.story-card{border:1px solid #e7e0f2;border-radius:18px;background:#fff;box-shadow:var(--card-shadow);padding:23px;transition:transform .2s,box-shadow .2s}
+.story-card:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(76,43,154,.13)}
+.story-card:before{background:var(--purple)}
+.story-card:nth-child(2):before{background:#9c82e8}
+.story-card:nth-child(3):before{background:#e0a4c9}
+.story-card .story-status{color:var(--purple-deep)}
+.story-card button,.save-story{color:var(--purple-deep);border-color:#c8b5f3}
+.feature-story{background:#f0ebfa}
+.feature-visual{background:radial-gradient(circle at 50% 45%,#9678dc,#38265c 75%)}
+.feature-stamp{border-radius:14px;box-shadow:0 20px 55px #1b102e80}
+.feature-copy h2 em{color:var(--purple)}
+.feature-meta{border-color:#d7cbe9;color:#77698e}
+.circle-promo{background:linear-gradient(125deg,#5a36a8,#7b59ce 60%,#8b70d5)}
+.circle-heading .eyebrow{color:#e5d9ff}
+.circle-heading h2 em{color:#e1d3ff}
+.community-preview{border-radius:22px;background:#fff;box-shadow:0 22px 55px rgba(31,20,56,.22)}
+.preview-post{border-color:#eee8f7}
+.voices{background:#f5f1fc}
+.voices h2 em{color:var(--purple)}
+.paper-card{border-radius:16px;box-shadow:0 18px 45px rgba(67,43,111,.12)}
+.upcoming-grid article,.panel,.thread-card,.group-row{border-radius:18px}
+footer{background:#211b2c}
+footer .brand span{color:#cbb9ff}
+.subhero{background:radial-gradient(ellipse at 85% 10%,#e5dcff,transparent 42%),#f7f3ff}
+.subhero h1 em{color:var(--purple)}
+.panel,.thread-card,.group-row{background:#fff;border:1px solid #e8e0f3;box-shadow:var(--card-shadow)}
+.panel{padding:24px}
+.community-toolbar input,.community-toolbar select,.compose-form input,.compose-form textarea,.compose-form select{border:1px solid #e4dcf2;border-radius:12px;background:#fff;color:var(--ink);padding:12px}
+.compose-form .button,.thread-actions button,.group-row button,.outline-button{border-radius:999px}
+.thread-actions button:hover,.group-row button:hover,.outline-button:hover{border-color:var(--purple);color:var(--purple)}
+.count,.thread-meta span:first-child{color:var(--purple-deep)}
+.circle-icebreaker,.circle-poll{background:linear-gradient(145deg,#f5f0ff,#fff)}
+.circle-poll-options button{border:1px solid #e4dcf2;border-radius:12px;background:#fff}
+.circle-poll-options button.voted{background:#eee8ff;border-color:var(--purple);color:var(--purple-deep)}
+.toast{background:#2b203e;border:1px solid #8d72c9;border-radius:14px}
+@media(max-width:760px){
+ .topbar nav{background:#211b2c}
+ .hero{background:radial-gradient(ellipse at 80% 20%,#e6dcff 0,transparent 44%),#faf8ff}
+ .story-grid{grid-template-columns:1fr}
+ .daily-drop{background:#282033}
+ .circle-promo{padding:65px 7vw}
+}
