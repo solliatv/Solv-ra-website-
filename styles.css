@@ -477,3 +477,20 @@ footer .brand span{color:#cbb9ff}
 .activity-empty b{font:600 17px 'Space Grotesk';color:#4c2b9a}.activity-empty p{font:12px/1.7 'DM Sans';color:#756d82}
 .activity-hub+.thread-feed{display:none}
 @media(max-width:560px){.activity-post{padding:14px}.activity-kind{max-width:92px;font-size:7px}.activity-author small{font-size:8px}}
+
+/* SOLVÉRA PLAY — more reasons to stay a little longer */
+.play-extra-head{margin:42px 0 18px}.play-extra-head h3{font:clamp(24px,3vw,34px) 'Playfair Display';margin:6px 0;color:var(--ink)}
+.play-extra-head h3 em{color:#7650c8}
+.play-grid-extra{margin-top:8px}
+.play-choice-list{display:grid;gap:8px;margin:15px 0}
+.play-choice-list button,.debate-actions button{width:100%;text-align:left;border:1px solid #e5dcf2;border-radius:12px;background:#fff;color:#493b5b;padding:11px 13px;font:12px 'DM Sans';cursor:pointer;transition:background .2s,border-color .2s}
+.play-choice-list button:hover:not(:disabled),.debate-actions button:hover{background:#f3edff;border-color:#bda8e8}
+.play-choice-list button:disabled{opacity:.65;cursor:default}
+.play-day-label{font-size:9px;letter-spacing:1.3px;color:#947db7}
+.debate-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.debate-actions button{text-align:center}
+.debate-note-label{display:grid;gap:6px;margin-top:15px;font-size:11px;color:var(--ink)}
+.debate-note-label span{font-size:9px;color:var(--muted)}
+.debate-card textarea{width:100%;resize:vertical;border:1px solid #e5dcf2;border-radius:12px;padding:12px;font:12px/1.6 'DM Sans';background:#fff;color:#342a42}
+.play-grid-extra .play-card{min-width:0}
+@media(max-width:650px){.play-grid-extra{grid-template-columns:1fr}.play-extra-head{margin-top:30px}}
