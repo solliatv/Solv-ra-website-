@@ -34,6 +34,21 @@ async function loadStreak(){
  note.textContent=readToday?"You showed up today. Your streak is safe — see you tomorrow.":activeNow?"Your streak is waiting for today's reading session. A little reading keeps it going.":(n.current_streak>0?"A fresh day, a fresh chance. Start a new streak whenever you're ready.":"Read a little today to light your first flame. No pressure — every story starts somewhere.");
 }
 
+
+function celebrateStreakMilestone(streak){
+ const rewards={7:{title:"One Week Wonder!",icon:"🔥",message:"Seven days of showing up for your stories. Your first streak milestone is yours!"},30:{title:"Thirty-Day Glow!",icon:"✨",message:"Thirty days of reading consistency. That is a whole month of making space for stories."},100:{title:"Century Reader!",icon:"👑",message:"One hundred days! Your dedication deserves a crown. Welcome to the Century Readers."}};
+ const reward=rewards[streak];if(!reward||!user)return;
+ const key="solvera-streak-celebrated:"+user.id+":"+streak;
+ try{if(localStorage.getItem(key))return;localStorage.setItem(key,"yes");}catch(e){}
+ const overlay=document.createElement("div");overlay.className="streak-celebration-overlay";overlay.setAttribute("role","dialog");overlay.setAttribute("aria-modal","true");overlay.setAttribute("aria-label","Reading streak milestone");
+ overlay.innerHTML='<div class="streak-celebration-card"><div class="streak-confetti" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i></div><div class="streak-celebration-icon">'+reward.icon+'</div><p class="eyebrow">SOLVÉRA STREAK CLUB</p><h2>'+reward.title+'</h2><p>'+reward.message+'</p><div class="streak-celebration-days">'+streak+' DAYS STRONG</div><button type="button" class="streak-celebration-close">Keep glowing ✨</button></div>';
+ document.body.appendChild(overlay);
+ const close=()=>{overlay.classList.add("is-closing");setTimeout(()=>overlay.remove(),220);};
+ overlay.querySelector("button").addEventListener("click",close);overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
+ const onKey=e=>{if(e.key==="Escape"){close();document.removeEventListener("keydown",onKey);}};document.addEventListener("keydown",onKey);
+ if(readToday)celebrateStreakMilestone(n.current_streak);
+}
+
 async function loadBadges(){
  const target=$("#readerBadges"),count=$("#badgeCount");
  if(!target)return;
