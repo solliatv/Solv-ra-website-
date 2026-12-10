@@ -448,3 +448,32 @@ footer .brand span{color:#cbb9ff}
 .notification-item small{font-size:10px;color:#948b9b}
 .notification-unread-dot{width:7px;height:7px;border-radius:50%;background:#9862dc}
 @media(max-width:600px){.notification-popover{right:-8px;position:fixed;top:76px}}
+
+/* SOLVÉRA — youthful Circle activity lounge */
+.activity-hub{margin:26px 0 34px;background:linear-gradient(160deg,#f4efff,#fff 70%);border:1px solid #e6dcf8;border-radius:22px;padding:clamp(16px,3vw,26px);box-shadow:var(--card-shadow)}
+.activity-hub-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.activity-hub-head h2{font:700 clamp(22px,3vw,29px) 'Space Grotesk',sans-serif;margin:5px 0}.activity-hub-head h2 em{color:var(--purple)}
+.activity-live{font:700 9px 'DM Sans';letter-spacing:1px;color:#6542a5;background:#e9e0ff;padding:9px 11px;border-radius:99px;white-space:nowrap}
+.activity-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 13px}
+.activity-tabs button{flex:0 0 auto;border:1px solid #e2d8f2;border-radius:99px;background:#fff;color:#6d6279;padding:9px 14px;font:600 11px 'DM Sans';cursor:pointer}
+.activity-tabs button.active{background:#7650d8;border-color:#7650d8;color:#fff}
+.activity-feed{display:grid;gap:13px}
+.activity-post{background:#fff;border:1px solid #ece5f5;border-radius:17px;padding:17px;box-shadow:0 8px 25px rgba(53,35,88,.05)}
+.activity-author{display:flex;align-items:center;gap:10px;min-width:0}.activity-avatar{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:14px;background:#eee7ff;font-size:20px}
+.activity-author>div{min-width:0;display:grid;gap:3px}.activity-author b{font:600 13px 'DM Sans';color:#30263d}.activity-author small{font-size:9px;color:#8b8196}
+.activity-kind{margin-left:auto;font:700 8px 'DM Sans';letter-spacing:.8px;color:#7958b5;text-align:right}
+.activity-post h3{font:600 19px/1.3 'Space Grotesk';margin:16px 0 6px;color:#2b2238}.activity-context{font:700 8px 'DM Sans';letter-spacing:1.1px;color:#9b88bd;margin-bottom:9px}
+.activity-body{font:13px/1.75 'DM Sans';color:#665d70;white-space:pre-wrap;overflow-wrap:anywhere}
+.activity-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px;padding-top:12px;border-top:1px solid #f0ebf6}
+.activity-actions button{border:1px solid #e8e0f2;background:#fff;border-radius:99px;padding:8px 11px;color:#78688d;font:600 10px 'DM Sans';cursor:pointer}
+.activity-actions button.is-liked{background:#f0e9ff;border-color:#cbb9f3;color:#6946ad}
+.activity-replies{margin-top:12px;padding:12px;background:#faf8ff;border-radius:13px}.activity-replies[hidden]{display:none}
+.activity-reply-list p{font:12px/1.6 'DM Sans';color:#655b72}
+.activity-replies textarea{width:100%;min-height:65px;margin:8px 0;border:1px solid #e4dcf2;border-radius:10px;padding:10px;font:12px 'DM Sans';background:#fff;color:#30263d}
+.activity-replies .button{padding:9px 14px;font-size:11px}
+.activity-spoiler{padding:12px;border:1px dashed #c7b6e6;border-radius:12px;background:#f8f5ff;color:#6846a4;font:600 11px 'DM Sans'}
+.activity-spoiler p{color:#5e536e;font-weight:400;line-height:1.7}
+.activity-empty{text-align:center;padding:28px 14px;background:#fff;border:1px dashed #d9ccef;border-radius:15px}
+.activity-empty b{font:600 17px 'Space Grotesk';color:#4c2b9a}.activity-empty p{font:12px/1.7 'DM Sans';color:#756d82}
+.activity-hub+.thread-feed{display:none}
+@media(max-width:560px){.activity-post{padding:14px}.activity-kind{max-width:92px;font-size:7px}.activity-author small{font-size:8px}}
