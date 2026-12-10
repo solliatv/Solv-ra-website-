@@ -644,3 +644,35 @@ footer .brand span{color:#cbb9ff}
 .streak-celebration-overlay.is-closing{animation:streakFadeOut .2s ease both}
 @keyframes streakFadeIn{from{opacity:0}to{opacity:1}}@keyframes streakFadeOut{to{opacity:0}}@keyframes streakPop{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes streakFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}@keyframes streakSparkle{0%,100%{opacity:.35;transform:scale(.75) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(25deg)}}
 @media(prefers-reduced-motion:reduce){.streak-celebration-overlay,.streak-celebration-card,.streak-celebration-icon,.streak-confetti i{animation:none}}
+
+/* SOLVÉRA DAILY PLAYGROUND */
+.daily-playground{overflow:hidden;border:1px solid #e1d4f5;background:radial-gradient(circle at 100% 0,#f0e6ff 0,transparent 36%),linear-gradient(145deg,#fffdfd,#f8f3ff)}
+.playground-top,.playground-leader-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.playground-top h2{font:clamp(25px,4vw,34px) 'Playfair Display';margin:4px 0}
+.playground-top h2 em,.playground-leader-head h3 em{color:#805bb8}
+.playground-spark,.challenge-stamp{font-size:9px;font-weight:800;letter-spacing:1px;color:#7650ad;background:#eee5ff;border-radius:99px;padding:8px 11px}
+.playground-intro{font-size:12px;color:#776e80;line-height:1.6}
+.daily-challenge-content{padding:18px;margin:18px 0;border:1px solid #e7def1;border-radius:17px;background:#fff}
+.daily-challenge-content h3{font:23px 'Playfair Display';color:#332640;margin:14px 0 7px}
+.challenge-question{font-size:13px;line-height:1.6;color:#6f6479}
+.challenge-answers{display:grid;gap:8px;margin:15px 0}
+.challenge-answers button{padding:12px 14px;text-align:left;border:1px solid #e7def1;border-radius:12px;background:#fcfaff;color:#463953;font:12px 'DM Sans';cursor:pointer}
+.challenge-answers button:hover:not(:disabled){border-color:#9c7bc9;background:#f5efff}
+.challenge-answers button:disabled{cursor:default;opacity:.75}
+.challenge-answers button.is-correct{border-color:#4b9a70;background:#eaf8ef;color:#23643e;opacity:1}
+.challenge-answers button.is-incorrect{border-color:#d79a9a;background:#fff0f0;color:#8b3939;opacity:1}
+.challenge-feedback{font-size:11px;line-height:1.6;color:#7650ad;background:#f5f0fc;padding:11px 12px;border-radius:11px}
+.playground-leaderboard{padding-top:12px;border-top:1px solid #e9e0f1}
+.playground-leader-head h3{font:21px 'Playfair Display';margin:3px 0}
+.playground-leader-head>span{font-size:26px}
+.challenge-leader-row{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid #eee8f3}
+.challenge-rank{width:27px;text-align:center;font-size:13px;color:#7550a7}
+.challenge-player-avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:#f0e8ff;font-size:18px}
+.challenge-player-name{min-width:0;flex:1}
+.challenge-player-name b,.challenge-player-name small{display:block}
+.challenge-player-name b{font-size:11px;color:#40364a}
+.challenge-player-name small{font-size:9px;color:#8a8090}
+.challenge-leader-row>strong{font-size:12px;color:#7650ad}
+.challenge-leader-row>strong small{font-size:9px}
+.challenge-signin{font-size:12px;color:#776e80}
+@media(max-width:560px){.playground-top{align-items:flex-start}.playground-spark{font-size:8px}.daily-challenge-content{padding:14px}}
