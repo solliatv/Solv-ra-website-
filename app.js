@@ -164,6 +164,61 @@ if(window.solveraSupabase){refreshAuth();}
 })();
 
 
+
+/* SOLVÉRA PLAY — rotating daily trivia, character clues and private debate notes */
+(()=>{
+ const $=s=>document.querySelector(s),day=()=>new Date().toLocaleDateString("en-CA");
+ const trivia=[
+  {q:"What do we call the person telling a story?",o:["Narrator","Illustrator","Publisher","Editor"],a:0,why:"The narrator is the voice that tells the story."},
+  {q:"Which word means a hint about what may happen later?",o:["Flashback","Foreshadowing","Dialogue","Setting"],a:1,why:"Foreshadowing plants clues about future events."},
+  {q:"What is a story's setting?",o:["Its main problem","The final chapter","Where and when it happens","The book cover"],a:2,why:"Setting tells us the time and place of a story."},
+  {q:"What do we call the main character?",o:["Protagonist","Antagonist","Cameo","Narrator"],a:0,why:"The protagonist is the central character."},
+  {q:"A story told using I and me is often in which point of view?",o:["Third person","First person","Second person","Omniscient only"],a:1,why:"First-person narration uses I, me and my."},
+  {q:"What is a cliffhanger designed to do?",o:["Explain every mystery","Introduce the author","Leave you eager to know what happens next","End the book quietly"],a:2,why:"A cliffhanger leaves an unresolved moment to keep you curious."},
+  {q:"What is a collection of poems called?",o:["Anthology","Trilogy","Biography","Serial"],a:0,why:"An anthology is a collection of literary works."}
+ ];
+ const characters=[
+  {name:"The Secret Keeper",clues:["I know the truth, but telling it could destroy my closest friendship.","I keep a tiny silver key hidden inside a book.","Everyone thinks I'm quiet. Nobody knows what I heard."]},
+  {name:"The Reluctant Hero",clues:["I never asked to save anybody.","I would rather stay home, but trouble keeps finding me.","When everyone runs, I turn back."]},
+  {name:"The Mastermind",clues:["I notice the detail everyone else misses.","I usually have a backup plan for my backup plan.","The mystery is more fun when people underestimate me."]},
+  {name:"The Chaotic Best Friend",clues:["My advice is questionable, but my loyalty is not.","I make jokes at the worst possible moment.","If you need help hiding a disastrous haircut, call me."]},
+  {name:"The Hidden Villain",clues:["I am always helpful when people are watching.","I know everyone's weakness.","The clues were there, but you trusted my smile."]}
+ ];
+ const debates=[
+  "Can a book have a perfect ending if your favourite character doesn't get a happy one?",
+  "Would you rather read a brilliant book with a slow beginning or an average book that hooks you instantly?",
+  "Is it ever okay for a main character to keep a huge secret from their best friend?",
+  "Should authors explain every mystery, or is a little ambiguity better?",
+  "Can a villain be more interesting than the hero?",
+  "Would you read a 900-page book if everyone promised the ending was worth it?",
+  "Do you prefer a plot twist you never saw coming or one you can spot on a reread?"
+ ];
+ const dayIndex=()=>Math.floor(new Date(new Date().toLocaleDateString("en-CA")).getTime()/86400000);
+ const daily=trivia[dayIndex()%trivia.length],q=$("#triviaQuestion"),opts=$("#triviaOptions"),fb=$("#triviaFeedback");
+ if(q&&opts){
+  q.textContent=daily.q;$("#triviaDay").textContent="DAILY QUESTION · "+day();
+  const key="solvera-trivia-"+day(),saved=localStorage.getItem(key);
+  opts.innerHTML=daily.o.map((o,i)=>'<button type="button" data-trivia="'+i+'" '+(saved!==null?'disabled':'')+'>'+o+'</button>').join("");
+  if(saved!==null)fb.textContent=Number(saved)===daily.a?"Correct! "+daily.why:"Today's answer: "+daily.o[daily.a]+". "+daily.why;
+  opts.querySelectorAll("[data-trivia]").forEach(b=>b.addEventListener("click",()=>{
+   if(localStorage.getItem(key)!==null)return;const choice=Number(b.dataset.trivia);localStorage.setItem(key,String(choice));
+   opts.querySelectorAll("button").forEach(x=>x.disabled=true);
+   fb.textContent=choice===daily.a?"You got it! "+daily.why:"Not this time. The answer is "+daily.o[daily.a]+". "+daily.why;
+   if(choice===daily.a)window.solveraAwardXP?.(10,"Daily book trivia");
+  }));
+ }
+ let characterIndex=dayIndex()%characters.length,clueIndex=0;
+ function renderCharacter(){const c=characters[characterIndex];$("#characterClue").textContent=c.clues[clueIndex];$("#characterOptions").innerHTML=characters.map((x,i)=>'<button type="button" data-character="'+i+'">'+x.name+'</button>').join("");$("#characterFeedback").textContent="CLUE "+(clueIndex+1)+" OF "+c.clues.length;$("#characterOptions").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const guess=Number(b.dataset.character);if(guess===characterIndex){$("#characterFeedback").textContent="Exactly! You read between the lines. ✨";$("#characterOptions").querySelectorAll("button").forEach(x=>x.disabled=true);const key="solvera-character-"+day()+"-"+characterIndex;if(!localStorage.getItem(key)){localStorage.setItem(key,"1");window.solveraAwardXP?.(10,"Character guessing");}}else if(clueIndex<c.clues.length-1){clueIndex++;$("#characterFeedback").textContent="Not quite. Here's another clue…";$("#characterClue").textContent=c.clues[clueIndex];}else $("#characterFeedback").textContent="The answer was "+c.name+". Try another one!";}));}
+ if($("#characterClue"))renderCharacter();
+ $("#nextCharacter")?.addEventListener("click",()=>{characterIndex=(characterIndex+1)%characters.length;clueIndex=0;renderCharacter();});
+ const debate=$("#debatePrompt"),thought=$("#debateThought"),debateKey="solvera-debate-"+day();
+ if(debate){debate.textContent=debates[dayIndex()%debates.length];const old=localStorage.getItem(debateKey);if(old){try{thought.value=JSON.parse(old).thought||"";$("#debateFeedback").textContent="Your take is saved on this device.";}catch{}}}
+ let stance="";
+ $("#debateAgree")?.addEventListener("click",()=>{stance="I agree";$("#debateFeedback").textContent="You've picked a side. Now tell us why!";});
+ $("#debateDisagree")?.addEventListener("click",()=>{stance="Absolutely not";$("#debateFeedback").textContent="A strong opposing view! Make your case.";});
+ $("#saveDebate")?.addEventListener("click",()=>{const value=thought?.value.trim();if(!value){$("#debateFeedback").textContent="Add a thought before saving.";return;}localStorage.setItem(debateKey,JSON.stringify({stance,thought:value}));$("#debateFeedback").textContent="Saved privately on this device. Your take isn't posted publicly. 💜";});
+})();
+
 /* SOLVÉRA Passport — local reader XP, daily check-ins and earned badges */
 (()=>{
  const KEY="solvera-passport-v1";
