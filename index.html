@@ -14,7 +14,7 @@
 <header class="topbar">
 <a class="brand" href="#home">SOLVÉRA<span>STORIES WORTH REMEMBERING</span></a>
 <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
-<nav id="nav"><a href="#library">Read</a><a href="circle.html">Circle</a><a href="#voices">Voices</a><a href="#play">Play</a><a href="#events">The Room</a><a href="#about">About</a></nav>
+<nav id="nav"><a href="#library">Read</a><a href="circle.html">Circle</a><a href="#voices">Voices</a><a href="#play">Play</a><a href="#discover">Discover</a><a href="#events">The Room</a><a href="#about">About</a></nav>
 <div class="header-actions"><button class="text-btn" id="openLogin">Sign in</button><button class="small-join" id="openJoin">Join SOLVÉRA ↗</button></div>
 </header>
 <main id="home">
@@ -47,6 +47,18 @@
   <article class="play-card challenge-card"><span class="play-icon">★</span><p class="eyebrow">TODAY'S MINI CHALLENGE</p><h3>Read, notice, remember.</h3><p>Pick a story and write down one line or moment you can't stop thinking about.</p><button class="button" id="completeChallenge">I did today's challenge ✓</button><p id="challengeStatus" class="challenge-status" aria-live="polite"></p></article>
  </div>
  <div class="play-footer"><strong>THE FUN DOESN'T STOP HERE.</strong><a href="circle.html">Take your thoughts to The Circle ↗</a></div>
+</section>
+
+<section class="discovery-lounge section" id="discover">
+ <div class="section-head"><div><p class="eyebrow">YOUR NEXT RABBIT HOLE</p><h2>Welcome to the <em>Discovery Lounge.</em></h2><p class="section-intro">Pick a mood and let SOLVÉRA find your next little adventure.</p></div></div>
+ <div class="discovery-panel">
+  <div class="mood-picker"><p class="eyebrow">WHAT ARE YOU IN THE MOOD FOR?</p><div class="mood-options"><button data-mood="Mystery">🕵️ A little mystery</button><button data-mood="Romance">💌 Butterflies</button><button data-mood="Fantasy">🪄 Another world</button><button data-mood="Drama">🎭 Emotional damage</button><button data-mood="Surprise">🎲 Surprise me</button></div></div>
+  <div class="discovery-result" id="discoveryResult" aria-live="polite"><span class="discovery-spark">✦</span><h3>Your next obsession is one click away.</h3><p>Choose a mood above and we'll pick a shelf to explore.</p><a class="button" href="#library">Browse all stories ↗</a></div>
+ </div>
+</section>
+<section class="choose-fate section" id="choose-fate">
+ <div class="section-head"><div><p class="eyebrow">AN INTERACTIVE MINI STORY</p><h2>Choose <em>Your Fate.</em></h2><p class="section-intro">A strange message. Three choices. Your ending depends on you.</p></div></div>
+ <div class="fate-card" id="fateCard"><div class="fate-number">SOLVÉRA INTERACTIVE · 001</div><h3 id="fateTitle">The message at 2:17 AM</h3><p id="fateText">Your phone lights up. An unknown number sends one sentence: “Don't let them open the blue door.” Then you hear a knock.</p><div class="fate-choices" id="fateChoices"><button data-fate="open">Open the front door.</button><button data-fate="ignore">Ignore it and check the message.</button><button data-fate="window">Look through the window first.</button></div><p class="fate-ending" id="fateEnding" aria-live="polite"></p><button class="outline-button" id="restartFate" hidden>Play another ending ↻</button></div>
 </section>
 <section class="join-section" id="join"><div><p class="eyebrow">YOUR SEAT IS WAITING</p><h2>Be part of<br><em>the story.</em></h2><p>Create your reader profile, keep track of your reading journey, join conversations and find your people.</p></div><div class="join-card"><h3>Join the SOLVÉRA world</h3><p>One little account. A whole library of possibilities.</p><button class="button" id="joinCardBtn">Create my account ↗</button><button class="outline-button" id="loginCardBtn">I already have an account</button><small>Secure SOLVÉRA account powered by Supabase. Email confirmation may be required before your first sign-in.</small></div></section>
 <section class="about section" id="about"><p class="eyebrow">OUR STORY</p><h2>Stories worth <em>remembering.</em></h2><p>SOLVÉRA is an independent storytelling world built around a simple belief: stories are better when they bring people together. Read with curiosity. Write with courage. Leave the door open for someone else's imagination.</p><div class="about-values"><div><b>READ</b><span>Discover worlds beyond your own.</span></div><div><b>CONNECT</b><span>Find your people in every story.</span></div><div><b>CREATE</b><span>Give your imagination a home.</span></div><div><b>GROW</b><span>Build a reading life, one chapter at a time.</span></div></div></section>
