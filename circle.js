@@ -15,3 +15,25 @@ $("#threadSearch").oninput=render;$("#threadFilter").onchange=render;
 $("#publishPost").onclick=async()=>{if(!currentUser){toast("Please sign in from the homepage before posting.");return;}const title=$("#postTitle").value.trim(),body=$("#postBody").value.trim();if(!title||!body){toast("Add a title and your thought first.");return;}const storyName=$("#postStory").value;let story_id=null;if(storyName!=="General reading chat"){const {data}=await sb().from("stories").select("id").eq("slug",storyName==="The Last Human Summer"?"the-last-human-summer":"everyone-at-the-table-is-lying").maybeSingle();story_id=data?.id||null;}const {error}=await sb().from("discussions").insert({author_id:currentUser.id,story_id,title,body,spoiler_level:$("#postSpoiler").checked?"contains_spoilers":"none"});if(error){toast(error.message);return;}$("#postTitle").value=$("#postBody").value="";$("#postSpoiler").checked=false;await loadPosts();toast("Your conversation is live in The Circle.");};
 $("#createGroup")?.addEventListener("click",async()=>{if(!currentUser){toast("Sign in to create a reading circle.");return;}const name=$("#newGroupName").value.trim(),topic=$("#newGroupTopic").value.trim(),description=$("#newGroupDescription").value.trim();if(!name||!topic){toast("Add a circle name and reading topic.");return;}const slug=name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Math.random().toString(36).slice(2,5);const {error}=await sb().from("reading_groups").insert({name,slug,topic,description,created_by:currentUser.id,is_public:true});if(error){toast(error.message);return;}$("#newGroupName").value=$("#newGroupTopic").value=$("#newGroupDescription").value="";await loadGroups();toast("Your reading circle is now open.");});
 (async()=>{if(!sb()){toast("Community service unavailable. Refresh this page.");return;}await getUser();await Promise.all([loadGroups(),loadPosts()]);sb().channel("solvera-circle-live").on("postgres_changes",{event:"*",schema:"public",table:"discussions"},loadPosts).on("postgres_changes",{event:"*",schema:"public",table:"comments"},loadPosts).subscribe();})();
+
+
+/* The Circle: lightweight daily icebreakers and a local community poll */
+(()=>{
+ const prompts=[
+  "Which fictional character would you trust with your biggest secret?",
+  "Would you rather read a story with a perfect ending or one that keeps you thinking for days?",
+  "What's worse: a character who lies or a character who keeps secrets?",
+  "Which would you choose: enemies-to-lovers or friends-to-lovers?",
+  "If you could erase your memory to read one story again, which story gets the honour?",
+  "Do you forgive a character who betrays someone for a good reason?",
+  "Would you rather solve the mystery early or be shocked on the final page?"
+ ];
+ const promptEl=$("#icebreakerPrompt"),next=$("#newIcebreaker");
+ next?.addEventListener("click",()=>{if(!promptEl)return;let p;do{p=prompts[Math.floor(Math.random()*prompts.length)]}while(prompts.length>1&&p===promptEl.textContent);promptEl.textContent=p;});
+ const pollKey="solvera-circle-poll-v1",votes={slow:"A painfully slow plot",unlikeable:"Characters I can't stand",confusing:"A confusing storyline",predictable:"A twist I guessed too early"};
+ const options=$("#circlePollOptions"),result=$("#circlePollResult"),reset=$("#resetCirclePoll");
+ function showVote(){const saved=localStorage.getItem(pollKey);if(!saved)return;options?.querySelectorAll("button").forEach(b=>{b.disabled=true;b.classList.toggle("voted",b.dataset.vote===saved)});if(result)result.textContent="Your vote: "+(votes[saved]||"");}
+ options?.querySelectorAll("[data-vote]").forEach(b=>b.addEventListener("click",()=>{localStorage.setItem(pollKey,b.dataset.vote);showVote();if(result)result.textContent="You picked: "+votes[b.dataset.vote]+". Your vote is saved on this device."; }));
+ reset?.addEventListener("click",()=>{localStorage.removeItem(pollKey);options?.querySelectorAll("button").forEach(b=>{b.disabled=false;b.classList.remove("voted")});if(result)result.textContent="Vote to see your result. This fun poll is saved on this device.";});
+ showVote();
+})();
