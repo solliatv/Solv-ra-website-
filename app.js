@@ -63,3 +63,34 @@ if(window.solveraSupabase){refreshAuth();}
  if(localStorage.getItem(key)){if(status)status.textContent="Challenge completed today. Come back tomorrow for another!";if(done)done.disabled=true;}
  done?.addEventListener("click",()=>{localStorage.setItem(key,"1");if(status)status.textContent="Lovely! Today's challenge is complete. ✨";done.disabled=true;});
 })();
+
+
+/* Discovery Lounge, Choose Your Fate and local reader points */
+(()=>{
+ const picks={
+  Mystery:{title:"For the curious minds",desc:"Follow the clues, question everybody and trust absolutely no one.",genre:"Mystery"},
+  Romance:{title:"For the soft-hearted",desc:"A little longing, a little tension and feelings that refuse to stay quiet.",genre:"Romance"},
+  Fantasy:{title:"For the world-hoppers",desc:"Leave ordinary life behind and step into something impossible.",genre:"Fantasy"},
+  Drama:{title:"For the emotionally brave",desc:"Big feelings, complicated choices and characters who feel real.",genre:"Drama"},
+  Surprise:{title:"A little mystery, perhaps?",desc:"Let curiosity choose your next shelf. You might find a new favourite.",genre:"All"}
+ };
+ document.querySelectorAll("[data-mood]").forEach(btn=>btn.addEventListener("click",()=>{
+  const pick=picks[btn.dataset.mood];const result=document.querySelector("#discoveryResult");if(!result)return;
+  document.querySelectorAll("[data-mood]").forEach(b=>b.classList.toggle("selected",b===btn));
+  result.innerHTML="<span class='discovery-spark'>✦ YOUR VIBE</span><h3>"+pick.title+"</h3><p>"+pick.desc+"</p><button class='button' id='openMoodShelf'>Explore "+(pick.genre==="All"?"the library":pick.genre)+" ↗</button>";
+  document.querySelector("#openMoodShelf")?.addEventListener("click",()=>{const filter=document.querySelector('[data-filter="'+pick.genre+'"]');if(filter)filter.click();document.querySelector("#library")?.scrollIntoView({behavior:"smooth"});});
+ }));
+ const fate={
+  open:["You open the door. Nobody is there, but a blue key rests on the mat. Somewhere upstairs, a lock clicks.","Take the blue key and go upstairs.","Hide the key and call someone you trust."],
+  ignore:["You reread the message. A second text arrives: “Too late. It's already inside.” The lights go out.","Run to the neighbour's flat.","Stay still and listen for movement."],
+  window:["You pull the curtain aside. Across the street, someone is holding up a sign with your name on it.","Turn on every light and wave.","Take a photo before they disappear."]
+ };
+ const title=document.querySelector("#fateTitle"),copy=document.querySelector("#fateText"),choices=document.querySelector("#fateChoices"),ending=document.querySelector("#fateEnding"),restart=document.querySelector("#restartFate");
+ choices?.querySelectorAll("[data-fate]").forEach(b=>b.addEventListener("click",()=>{
+  const scene=fate[b.dataset.fate];copy.textContent=scene[0];title.textContent="The next choice is yours.";choices.innerHTML=scene.slice(1).map((v,i)=>"<button data-ending='"+i+"'>"+v+"</button>").join("");
+  choices.querySelectorAll("[data-ending]").forEach(x=>x.addEventListener("click",()=>{ending.textContent=x.dataset.ending==="0"?"You chose courage. But the blue door has already begun to open…":"You chose caution. For now, the secret stays with you. Or so you think.";choices.innerHTML="";restart.hidden=false;}));
+ }));
+ restart?.addEventListener("click",()=>location.reload());
+ const pointsKey="solvera-reader-xp",points=Number(localStorage.getItem(pointsKey)||0);
+ const xp=document.querySelector("#readerXP");if(xp)xp.textContent=points+" XP";
+})();
