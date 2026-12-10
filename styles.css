@@ -407,3 +407,18 @@ footer .brand span{color:#cbb9ff}
 .privacy-note{background:#f3efff;border:1px solid #e5daf8;border-radius:14px;padding:14px 16px;margin:16px 0}
 .privacy-note strong{font-size:13px;color:#4c2b9a}
 .privacy-note p{font-size:12px;line-height:1.65;color:var(--muted);margin:6px 0 0}
+
+/* Reader discovery in the Circle */
+.reader-filter-label{display:grid;gap:7px;margin:16px 0;font-size:10px;color:var(--muted)}
+.reader-filter-label select{width:100%;padding:11px;border:1px solid #e4dcf2;border-radius:11px;background:#fff;color:var(--ink);font:12px 'DM Sans'}
+.reader-discovery-list{display:grid;gap:10px;margin:14px 0}
+.reader-mini{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:center;padding:11px 0;border-top:1px solid #eee8f5}
+.reader-mini-avatar{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:#eee8ff;font-size:20px}
+.reader-mini-info{min-width:0}
+.reader-mini-info a{display:block;overflow-wrap:anywhere}
+.reader-mini-info b{display:block;font:14px 'Playfair Display';color:var(--ink)}
+.reader-mini-info small{font-size:9px;color:var(--muted)}
+.reader-mini-info p{font-size:9px;color:#8068a7;margin:3px 0 0}
+.reader-follow{grid-column:2;justify-self:start;border:1px solid #ded2f1;border-radius:99px;background:#f6f2ff;color:#6543a5;padding:7px 11px;font:10px 'DM Sans';cursor:pointer}
+.reader-follow:disabled{opacity:.55}
+.reader-discovery>.outline-button{width:100%;justify-content:center}
