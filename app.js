@@ -94,3 +94,23 @@ if(window.solveraSupabase){refreshAuth();}
  const pointsKey="solvera-reader-xp",points=Number(localStorage.getItem(pointsKey)||0);
  const xp=document.querySelector("#readerXP");if(xp)xp.textContent=points+" XP";
 })();
+
+
+/* SOLVÉRA Play — daily word scramble */
+(()=>{
+ const puzzles=[
+  {word:"STORY",scramble:"TROYS",hint:"A tale waiting to be told."},
+  {word:"MAGIC",scramble:"GICMA",hint:"Something extraordinary and impossible."},
+  {word:"PLOT",scramble:"TOLP",hint:"The events that make a story move."},
+  {word:"READER",scramble:"DREARE",hint:"Someone who turns pages and enters worlds."},
+  {word:"AUTHOR",scramble:"ROHTUA",hint:"The person who creates a story."},
+  {word:"MYSTERY",scramble:"YTSREMY",hint:"A puzzle that keeps you guessing."},
+  {word:"CHAPTER",scramble:"PTERHAC",hint:"One section of a longer book."}
+ ];
+ const wordEl=document.querySelector("#scrambledWord"),hintEl=document.querySelector("#wordHint"),guess=document.querySelector("#wordGuess"),feedback=document.querySelector("#wordFeedback");
+ const check=document.querySelector("#checkWord"),next=document.querySelector("#nextWord");if(!wordEl||!check||!next)return;
+ let current=-1,solved=false;
+ function newPuzzle(){let n;do{n=Math.floor(Math.random()*puzzles.length)}while(n===current&&puzzles.length>1);current=n;solved=false;wordEl.textContent=puzzles[n].scramble;hintEl.textContent=puzzles[n].hint;guess.value="";guess.disabled=false;feedback.textContent="";check.disabled=false;}
+ function submit(){if(solved)return;const answer=guess.value.trim().toUpperCase().replace(/\s+/g,"");if(!answer){feedback.textContent="Type your guess first.";return;}if(answer===puzzles[current].word){solved=true;feedback.textContent="You got it! That's "+puzzles[current].word+". ✨";guess.disabled=true;check.disabled=true;}else feedback.textContent="Not quite. Try again — you've got this!";}
+ check.addEventListener("click",submit);guess.addEventListener("keydown",e=>{if(e.key==="Enter")submit()});next.addEventListener("click",newPuzzle);newPuzzle();
+})();
