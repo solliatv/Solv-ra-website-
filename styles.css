@@ -223,3 +223,14 @@ footer{background:#09080e;color:#f7f3ff;border-top:1px solid #30263d}
 .fate-ending{font-weight:700;color:#ffd1e4!important;margin-top:18px}
 .fate-card .outline-button{color:#fff;border-color:#c5a4ff;margin-top:12px}
 @media(max-width:760px){.discovery-panel{grid-template-columns:1fr}.discovery-result{min-height:180px}.mood-options button{font-size:12px;padding:10px 12px}}
+
+
+/* The Circle: playful participation cards */
+.circle-icebreaker h2,.circle-poll h2{font:700 22px 'Space Grotesk',sans-serif;margin:8px 0 12px}
+.circle-icebreaker>p:not(.eyebrow),.circle-poll>p:not(.eyebrow){color:#c9bfd7;line-height:1.6;font-size:13px}
+.circle-icebreaker .outline-button,.circle-poll .outline-button{margin-top:12px}
+.circle-poll-options{display:grid;gap:8px;margin:14px 0}
+.circle-poll-options button{padding:11px 12px;text-align:left;border:1px solid #493b5b;border-radius:10px;background:#211a2d;color:#f7f3ff;cursor:pointer;font:600 12px 'DM Sans',sans-serif}
+.circle-poll-options button:hover,.circle-poll-options button.voted{background:#7952d6;border-color:#c5a4ff}
+.circle-poll-options button:disabled{opacity:1;cursor:default}
+.poll-result{font-size:12px;color:#c5a4ff;min-height:20px}
