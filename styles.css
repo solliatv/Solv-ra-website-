@@ -422,3 +422,29 @@ footer .brand span{color:#cbb9ff}
 .reader-follow{grid-column:2;justify-self:start;border:1px solid #ded2f1;border-radius:99px;background:#f6f2ff;color:#6543a5;padding:7px 11px;font:10px 'DM Sans';cursor:pointer}
 .reader-follow:disabled{opacity:.55}
 .reader-discovery>.outline-button{width:100%;justify-content:center}
+
+
+/* SOLVÉRA notification centre */
+.notification-wrap{position:relative;display:inline-flex;align-items:center;z-index:40}
+.notification-wrap[hidden]{display:none}
+.notification-bell{position:relative;width:40px;height:40px;border:1px solid rgba(160,130,205,.35);border-radius:50%;background:#f7f3ff;color:#6846a4;font-size:21px;cursor:pointer;display:grid;place-items:center}
+.notification-bell i{position:absolute;right:-3px;top:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#8c5bd0;color:#fff;font:10px/17px 'DM Sans';font-style:normal;text-align:center}
+.notification-popover{position:absolute;right:0;top:calc(100% + 12px);width:min(350px,calc(100vw - 28px));max-height:430px;overflow:auto;background:#fff;border:1px solid #e8def5;border-radius:18px;box-shadow:0 18px 55px #21153626;color:#30283b}
+.notification-popover[hidden]{display:none}
+.notification-heading{position:sticky;top:0;background:#fff;padding:16px 18px;border-bottom:1px solid #eee8f5;display:flex;justify-content:space-between;align-items:center;z-index:1}
+.notification-heading small{font-size:9px;letter-spacing:1.5px;color:#8869b3}
+.notification-heading h3{font:22px 'Playfair Display';margin:2px 0 0}
+.notification-heading button{border:0;background:none;font-size:24px;color:#806a9d;cursor:pointer}
+.notification-list{padding:4px 14px}
+.notification-empty{text-align:center;padding:28px 14px;color:#847a8d;font-size:12px}
+.notification-empty span{display:block;font-size:25px;color:#9870d0}
+.notification-empty b{display:block;color:#443553;margin:8px 0 3px}
+.notification-empty p{margin:0}
+.notification-item{display:grid;grid-template-columns:34px minmax(0,1fr) 7px;gap:10px;align-items:center;padding:13px 4px;border-bottom:1px solid #f0ebf5;font-size:12px}
+.notification-item.unread{background:#faf7ff}
+.notification-avatar{width:34px;height:34px;border-radius:12px;background:#f0e9ff;display:grid;place-items:center;font-size:18px}
+.notification-item p{margin:0;line-height:1.5}
+.notification-item a{font-weight:700;color:#6d48a6;text-decoration:none}
+.notification-item small{font-size:10px;color:#948b9b}
+.notification-unread-dot{width:7px;height:7px;border-radius:50%;background:#9862dc}
+@media(max-width:600px){.notification-popover{right:-8px;position:fixed;top:76px}}
