@@ -604,3 +604,26 @@ footer .brand span{color:#cbb9ff}
 .public-reader-badge strong{font:16px 'Playfair Display';color:#30263c}
 .public-reader-badge small{font-size:9px;line-height:1.45;color:#777268;margin-top:3px}
 @media(max-width:560px){.public-reader-badges{grid-template-columns:1fr}}
+
+/* SOLVÉRA Streak Club */
+.account-streak{margin:0 9vw 26px;padding:clamp(20px,4vw,34px);border:1px solid #e1d4f5;border-radius:22px;background:radial-gradient(circle at 100% 0,#f0e6ff 0,transparent 40%),linear-gradient(145deg,#fffdfd,#f7f2ff)}
+.streak-head{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.streak-head h2{font:clamp(25px,4vw,34px) 'Playfair Display';margin:3px 0}
+.streak-head h2 em{color:#805bb8}
+.streak-subtitle{font-size:11px;color:#81758c;margin:4px 0}
+.streak-flame{width:60px;height:60px;border-radius:20px;background:#eee4ff;display:grid;place-items:center;font-size:32px}
+.streak-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.streak-stats>div{padding:14px 8px;text-align:center;border:1px solid #e9e0f2;border-radius:15px;background:#ffffffc9}
+.streak-stats strong,.streak-stats small{display:block}
+.streak-stats strong{font:27px 'Playfair Display';color:#6844a6}
+.streak-stats small{font-size:9px;color:#7d7388;margin-top:3px}
+.streak-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.streak-day{display:grid;justify-items:center;gap:7px;padding:10px 3px;border:1px solid #e8e0f0;border-radius:12px;background:#fff}
+.streak-day span{font-size:9px;color:#81758c}
+.streak-day b{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#f0edf3;color:#9c91a7;font-size:12px}
+.streak-day.is-done b{background:#7d56ba;color:white}
+.streak-day.is-today{border-color:#a889d8;box-shadow:0 0 0 2px #a889d81a}
+.streak-note{font-size:11px;line-height:1.6;color:#70657c;margin:15px 0 12px}
+.streak-milestones{display:flex;gap:8px;flex-wrap:wrap}
+.streak-milestones span{padding:7px 10px;border-radius:99px;background:#eee7fa;color:#6948a2;font-size:9px;font-weight:600}
+@media(max-width:700px){.account-streak{margin:0 7vw 22px}.streak-week{gap:5px}.streak-day{padding:8px 2px}.streak-day b{width:24px;height:24px}}
