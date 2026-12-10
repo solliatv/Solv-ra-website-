@@ -14,7 +14,7 @@
 <header class="topbar">
 <a class="brand" href="#home">SOLVÉRA<span>STORIES WORTH REMEMBERING</span></a>
 <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
-<nav id="nav"><a href="#library">Read</a><a href="circle.html">Circle</a><a href="clubs.html">Clubs</a><a href="#voices">Voices</a><a href="#play">Play</a><a href="#hall-of-fame">Hall of Fame</a><a href="#discover">Discover</a><a href="#midnight-room">Midnight Room</a><a href="#about">About</a></nav>
+<nav id="nav"><a href="#library">Read</a><a href="circle.html">Circle</a><a href="clubs.html">Clubs</a><a href="#voices">Voices</a><a href="#play">Play</a><a href="#hall-of-fame">Hall of Fame</a><a href="#community-awards">Awards</a><a href="#discover">Discover</a><a href="#midnight-room">Midnight Room</a><a href="#about">About</a></nav>
 <div class="header-actions"><button class="text-btn" id="openLogin">Sign in</button><button class="small-join" id="openJoin">Join SOLVÉRA ↗</button></div>
 </header>
 <main id="home">
@@ -94,6 +94,26 @@
 </section>
 <section class="reader-of-month section" id="reader-of-month"><div class="section-head"><div><p class="eyebrow">A LITTLE SOLVÉRA LOVE</p><h2>Reader of the <em>Month.</em></h2><p class="section-intro">Celebrating the readers who bring curiosity, kindness and consistency to our community.</p></div><span class="monthly-award-mark">✦ MONTHLY SPOTLIGHT</span></div><div class="monthly-winner-card" id="monthlyReaderSpotlight" aria-live="polite"><div class="monthly-winner-loading"><span>👑</span><p>Finding this month’s shining readers…</p></div></div><p class="monthly-privacy-note">Only readers with public profiles appear here. Your reading history and private activity stay private.</p></section>
 <section class="hall-of-fame section" id="hall-of-fame"><div class="section-head"><div><p class="eyebrow">THE STORIES BEHIND THE NAMES</p><h2>The <em>Hall of Fame.</em></h2><p class="section-intro">A growing archive of SOLVÉRA readers who made their mark. Every month gets its own little place in history.</p></div><span class="monthly-award-mark">✦ FOREVER REMEMBERED</span></div><div id="hallOfFameArchive" class="hall-archive"><div class="hall-empty"><span>🏛️</span><h3>Our first chapter is waiting.</h3><p>At the end of the month, our first champions will be welcomed here.</p></div></div><p class="monthly-privacy-note">Only public-profile winners are featured. Private reading activity is never shown.</p></section>
+
+<section class="community-awards section" id="community-awards">
+ <div class="section-head"><div><p class="eyebrow">GOOD PEOPLE DESERVE THEIR FLOWERS</p><h2>The SOLVÉRA <em>Community Awards.</em></h2><p class="section-intro">Celebrate the readers who make this place feel like home. Send a private nomination for someone who deserves a little recognition.</p></div><span class="monthly-award-mark">✦ PASS THE LOVE</span></div>
+ <div class="award-category-grid">
+  <article><span>💜</span><h3>Helpful Heart</h3><p>Always ready with thoughtful help and encouragement.</p></article>
+  <article><span>🫶</span><h3>Welcome Star</h3><p>Makes new members feel seen and included.</p></article>
+  <article><span>✍️</span><h3>Review Star</h3><p>Writes reviews that make everyone want to discuss.</p></article>
+  <article><span>✨</span><h3>Creative Voice</h3><p>Brings fresh ideas, prompts and imagination to the Circle.</p></article>
+  <article><span>🌷</span><h3>Community Spirit</h3><p>Helps make SOLVÉRA kinder, warmer and more fun.</p></article>
+ </div>
+ <div class="award-nomination-panel"><div><p class="eyebrow">SEND SOMEONE THEIR FLOWERS</p><h3>Who made your SOLVÉRA experience better?</h3><p>Nominations are private. You can nominate one public-profile member in each category every month. The community team will review nominations before any award is announced.</p></div>
+  <form id="communityAwardForm">
+   <label for="awardUsername">Their SOLVÉRA username</label><input id="awardUsername" maxlength="30" required placeholder="e.g. bookish_tomi" autocomplete="off">
+   <label for="awardCategory">Award category</label><select id="awardCategory" required><option value="helpful-heart">💜 Helpful Heart</option><option value="welcome-star">🫶 Welcome Star</option><option value="review-star">✍️ Review Star</option><option value="creative-voice">✨ Creative Voice</option><option value="community-spirit">🌷 Community Spirit</option></select>
+   <label for="awardNote">Why do they deserve it?</label><textarea id="awardNote" rows="3" minlength="10" maxlength="300" required placeholder="Tell us what they did that stood out…"></textarea>
+   <button class="button" id="awardSubmit" type="submit">Send private nomination ↗</button><p id="awardNotice" class="award-notice" role="status">Sign in to nominate. Your nomination will not be shown publicly.</p>
+  </form>
+ </div>
+</section>
+
 <section class="discovery-lounge section" id="discover">
  <div class="section-head"><div><p class="eyebrow">YOUR NEXT RABBIT HOLE</p><h2>Welcome to the <em>Discovery Lounge.</em></h2><p class="section-intro">Pick a mood and let SOLVÉRA find your next little adventure.</p></div></div>
  <div class="discovery-panel">
