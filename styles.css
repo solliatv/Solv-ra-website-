@@ -375,3 +375,30 @@ footer .brand span{color:#cbb9ff}
 .shelf-empty h3{font:24px 'Playfair Display';margin:8px 0}
 .shelf-empty p{font-size:13px;color:var(--muted);margin:0 auto 18px;max-width:380px}
 @media(max-width:650px){.saved-shelf-grid{grid-template-columns:1fr}.saved-book{grid-template-columns:96px minmax(0,1fr)}.shelf-toolbar{align-items:flex-start;flex-direction:column}.shelf-toolbar .outline-button{width:100%}}
+
+/* SOLVÉRA profile editor */
+.profile-editor-avatar{display:flex;align-items:center;gap:14px;padding:15px;background:#f2ecff;border-radius:16px;margin:16px 0}
+.profile-editor-avatar>span{width:58px;height:58px;display:grid;place-items:center;background:#fff;border-radius:18px;font-size:30px}
+.profile-editor-avatar strong,.profile-editor-avatar small{display:block}.profile-editor-avatar small{font-size:11px;color:var(--muted);margin-top:4px}
+.account-profile label{display:grid;gap:7px;margin:14px 0;font-size:11px;color:var(--muted)}
+.account-profile input,.account-profile textarea,.account-profile select{border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff;color:var(--ink);font:13px 'DM Sans';width:100%}
+.account-profile label small{font-size:10px;color:var(--muted)}
+.genre-picker{border:1px solid var(--line);border-radius:15px;padding:14px;margin:18px 0}
+.genre-picker legend{font:16px 'Playfair Display';padding:0 6px}
+.genre-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.genre-options label{display:flex;align-items:center;gap:8px;margin:0;padding:9px;background:#f8f5ff;border-radius:10px}
+.genre-options input,.public-toggle input{width:auto;accent-color:var(--purple)}
+.account-profile label.public-toggle{display:flex;align-items:center;gap:9px}
+.profile-link-note{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.profile-link-note a{color:var(--purple-deep)}
+.member-page{max-width:850px;margin:55px auto;padding:0 22px}
+.member-hero{background:#282033;color:#fff;border-radius:26px;padding:clamp(24px,5vw,45px);text-align:center}
+.member-avatar{width:92px;height:92px;margin:0 auto 15px;display:grid;place-items:center;border-radius:28px;background:linear-gradient(140deg,#a78be9,#6844b6);font-size:45px}
+.member-hero h1{font:clamp(30px,6vw,48px) 'Playfair Display';margin:8px 0}
+.member-hero p{color:#d1c6e2;line-height:1.7}
+.member-genres{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:20px 0}
+.member-follow{margin-top:12px}.member-stats{display:flex;justify-content:center;gap:30px;margin:20px 0;color:#e4d9f7;font-size:12px}
+.member-shelf{margin-top:24px;background:#fff;border:1px solid #e7e0f2;border-radius:20px;padding:25px}
+.member-shelf h2{font:26px 'Playfair Display'}
+.member-not-found{text-align:center;padding:60px 20px}
+@media(max-width:560px){.genre-options{grid-template-columns:1fr 1fr}.member-stats{gap:16px}}
