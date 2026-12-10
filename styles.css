@@ -308,3 +308,17 @@ footer .brand span{color:#cbb9ff}
  .daily-drop{background:#282033}
  .circle-promo{padding:65px 7vw}
 }
+
+
+/* Play cards and word scramble */
+.play-card{background:#fff;border:1px solid #e7e0f2;border-radius:20px;padding:26px;box-shadow:var(--card-shadow);transition:transform .2s,box-shadow .2s}
+.play-card:hover{transform:translateY(-4px);box-shadow:0 20px 42px rgba(76,43,154,.12)}
+.play-card h3{font:25px/1.2 'Playfair Display';margin:12px 0}
+.play-card>p:not(.eyebrow){color:var(--muted);font-size:13px;line-height:1.7}
+.play-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#eee8ff;color:var(--purple);font-size:23px}
+.word-puzzle{display:grid;gap:10px;margin:18px 0}
+.word-puzzle strong{font:32px 'DM Sans';letter-spacing:8px;color:var(--purple-deep);text-align:center;background:#f3efff;border:1px dashed #c8b5f3;border-radius:14px;padding:16px}
+.word-puzzle input{width:100%;border:1px solid #e4dcf2;border-radius:12px;padding:13px;font:14px 'DM Sans';background:#fff;color:var(--ink)}
+.word-puzzle .button{justify-content:center;margin:0}
+.word-card .outline-button{margin-top:8px}
+.play-card button:disabled{opacity:.55;cursor:default}
