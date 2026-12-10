@@ -676,3 +676,31 @@ footer .brand span{color:#cbb9ff}
 .challenge-leader-row>strong small{font-size:9px}
 .challenge-signin{font-size:12px;color:#776e80}
 @media(max-width:560px){.playground-top{align-items:flex-start}.playground-spark{font-size:8px}.daily-challenge-content{padding:14px}}
+
+/* SOLVÉRA READER OF THE MONTH */
+.reader-of-month{padding-top:clamp(46px,7vw,88px);padding-bottom:clamp(46px,7vw,88px)}
+.reader-of-month .section-head{align-items:flex-end}
+.monthly-award-mark{white-space:nowrap;padding:9px 13px;border:1px solid #e4d7f3;border-radius:99px;background:#f5efff;color:#7650ad;font-size:9px;font-weight:800;letter-spacing:1.1px}
+.monthly-winner-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(230px,.9fr);overflow:hidden;border:1px solid #e4d7f3;border-radius:24px;background:radial-gradient(circle at 20% 0,#f0e5ff 0,transparent 42%),linear-gradient(130deg,#fffdfd,#f8f3ff);box-shadow:0 15px 45px #3d24500d}
+.monthly-winner-main{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px 24px;min-height:290px}
+.monthly-crown{font-size:28px;margin-bottom:7px;filter:drop-shadow(0 5px 9px #b28a4540)}
+.monthly-avatar-ring{width:82px;height:82px;border-radius:28px;display:grid;place-items:center;margin-bottom:16px;background:linear-gradient(145deg,#e9d9ff,#fff0d0);border:2px solid #fff;box-shadow:0 0 0 1px #d8c4f2,0 9px 25px #684b8c20}
+.monthly-avatar-ring span{font-size:39px}
+.monthly-winner-main .eyebrow{color:#805bb8;font-size:9px;letter-spacing:1.6px}
+.monthly-winner-main h3{font:clamp(26px,4vw,35px) 'Playfair Display',serif;color:#38264c;margin:8px 0 2px}
+.monthly-username{font-size:11px;color:#887c91;margin:0}
+.monthly-points{margin:17px 0 10px;color:#6d489e;font:700 25px 'DM Sans'}
+.monthly-points small{display:block;font-size:8px;letter-spacing:1.3px}
+.monthly-month-label{font-size:9px;color:#8b7a99;letter-spacing:1px;text-transform:uppercase}
+.monthly-runner-ups{padding:27px 22px;align-self:center;width:100%;border-left:1px solid #e9e0f1}
+.monthly-runner-ups>.eyebrow{font-size:9px;letter-spacing:1.3px;color:#8a789a;margin-bottom:14px}
+.monthly-runner-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eee7f4;font-size:11px;color:#493b55}
+.monthly-runner-avatar{width:31px;height:31px;display:grid;place-items:center;border-radius:11px;background:#eee6fa;font-size:17px}
+.monthly-runner-row b{flex:1;font-weight:600}
+.monthly-runner-row strong{color:#7650ad;font-size:10px;white-space:nowrap}
+.monthly-privacy-note{font-size:10px;color:#8b8191;margin:12px 2px 0;line-height:1.6}
+.monthly-winner-loading,.monthly-winner-empty{grid-column:1/-1;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+.monthly-winner-loading span,.monthly-winner-empty span{font-size:35px}
+.monthly-winner-loading p,.monthly-winner-empty p{font-size:12px;color:#81758b}
+.monthly-winner-empty h3{font:24px 'Playfair Display';color:#443450;margin:10px 0 0}
+@media(max-width:650px){.monthly-winner-card{grid-template-columns:1fr}.monthly-runner-ups{border-left:0;border-top:1px solid #e9e0f1}.monthly-award-mark{font-size:8px}.reader-of-month .section-head{align-items:flex-start}}
