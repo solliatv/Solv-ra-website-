@@ -14,7 +14,7 @@ async function report(id){if(!currentUser){toast("Sign in to report a concern.")
 $("#threadSearch").oninput=render;$("#threadFilter").onchange=render;
 $("#publishPost").onclick=async()=>{if(!currentUser){toast("Please sign in from the homepage before posting.");return;}const title=$("#postTitle").value.trim(),body=$("#postBody").value.trim();if(!title||!body){toast("Add a title and your thought first.");return;}const storyName=$("#postStory").value;let story_id=null;if(storyName!=="General reading chat"){const {data}=await sb().from("stories").select("id").eq("slug",storyName==="The Last Human Summer"?"the-last-human-summer":"everyone-at-the-table-is-lying").maybeSingle();story_id=data?.id||null;}const {error}=await sb().from("discussions").insert({author_id:currentUser.id,story_id,title,body,spoiler_level:$("#postSpoiler").checked?"contains_spoilers":"none"});if(error){toast(error.message);return;}$("#postTitle").value=$("#postBody").value="";$("#postSpoiler").checked=false;await loadPosts();toast("Your conversation is live in The Circle.");};
 $("#createGroup")?.addEventListener("click",async()=>{if(!currentUser){toast("Sign in to create a reading circle.");return;}const name=$("#newGroupName").value.trim(),topic=$("#newGroupTopic").value.trim(),description=$("#newGroupDescription").value.trim();if(!name||!topic){toast("Add a circle name and reading topic.");return;}const slug=name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Math.random().toString(36).slice(2,5);const {error}=await sb().from("reading_groups").insert({name,slug,topic,description,created_by:currentUser.id,is_public:true});if(error){toast(error.message);return;}$("#newGroupName").value=$("#newGroupTopic").value=$("#newGroupDescription").value="";await loadGroups();toast("Your reading circle is now open.");});
-(async()=>{if(!sb()){toast("Community service unavailable. Refresh this page.");return;}await getUser();await Promise.all([loadGroups(),loadPosts()]);sb().channel("solvera-circle-live").on("postgres_changes",{event:"*",schema:"public",table:"discussions"},loadPosts).on("postgres_changes",{event:"*",schema:"public",table:"comments"},loadPosts).subscribe();})();
+(async()=>{if(!sb()){toast("Community service unavailable. Refresh this page.");return;}await getUser();await Promise.all([loadGroups(),loadPosts()]);await loadReaderDiscovery();sb().channel("solvera-circle-live").on("postgres_changes",{event:"*",schema:"public",table:"discussions"},loadPosts).on("postgres_changes",{event:"*",schema:"public",table:"comments"},loadPosts).subscribe();})();
 
 
 /* The Circle: lightweight daily icebreakers and a local community poll */
@@ -37,3 +37,30 @@ $("#createGroup")?.addEventListener("click",async()=>{if(!currentUser){toast("Si
  reset?.addEventListener("click",()=>{localStorage.removeItem(pollKey);options?.querySelectorAll("button").forEach(b=>{b.disabled=false;b.classList.remove("voted")});if(result)result.textContent="Vote to see your result. This fun poll is saved on this device.";});
  showVote();
 })();
+
+
+async function loadReaderDiscovery(){
+ const root=$("#readerDiscoveryList");if(!root)return;
+ if(!currentUser){root.innerHTML='<p class="side-copy">Sign in to discover and follow fellow readers.</p><a class="text-button" href="index.html#join">Join SOLVÉRA ↗</a>';return;}
+ const {data:me}=await sb().from("profiles").select("favorite_genres").eq("id",currentUser.id).maybeSingle();
+ const {data:profiles,error}=await sb().from("public_reader_profiles").select("id,display_name,username,avatar_emoji,bio,favorite_genres").limit(60);
+ if(error){root.innerHTML='<p class="side-copy">Reader discovery is taking a little break. Please try again.</p>';return;}
+ const {data:follows}=await sb().from("writer_follows").select("writer_id").eq("follower_id",currentUser.id);
+ const following=new Set((follows||[]).map(x=>x.writer_id));
+ const mine=new Set(me?.favorite_genres||[]),filter=$("#readerGenreFilter").value;
+ let candidates=(profiles||[]).filter(p=>p.id!==currentUser.id&&p.username);
+ candidates.sort((a,b)=>score(b)-score(a));
+ function score(p){return (p.favorite_genres||[]).filter(g=>mine.has(g)).length;}
+ if(filter!=="All")candidates=candidates.filter(p=>(p.favorite_genres||[]).includes(filter));
+ if(!candidates.length){root.innerHTML='<p class="side-copy">No readers match this filter yet. Try another genre or check back soon.</p>';return;}
+ root.innerHTML=candidates.slice(0,8).map(p=>'<article class="reader-mini"><div class="reader-mini-avatar">'+esc(p.avatar_emoji||"💜")+'</div><div class="reader-mini-info"><a href="member.html?u='+encodeURIComponent(p.username)+'"><b>'+esc(p.display_name||"SOLVÉRA reader")+'</b><small>@'+esc(p.username)+'</small></a><p>'+esc((p.favorite_genres||[]).slice(0,3).join(" · ")||"New to the Circle")+'</p></div><button class="reader-follow" data-reader-follow="'+p.id+'">'+(following.has(p.id)?"Following ✓":"Follow +")+'</button></article>').join("");
+ root.querySelectorAll("[data-reader-follow]").forEach(button=>button.addEventListener("click",async()=>{
+  const id=button.dataset.readerFollow;button.disabled=true;
+  const already=following.has(id);const result=already?await sb().from("writer_follows").delete().eq("follower_id",currentUser.id).eq("writer_id",id):await sb().from("writer_follows").insert({follower_id:currentUser.id,writer_id:id});
+  button.disabled=false;if(result.error){toast(result.error.message);return;}
+  if(already)following.delete(id);else following.add(id);
+  button.textContent=already?"Follow +":"Following ✓";toast(already?"You unfollowed this reader.":"You're following a new reader!");
+ }));
+}
+$("#readerGenreFilter")?.addEventListener("change",loadReaderDiscovery);
+$("#refreshReaders")?.addEventListener("click",loadReaderDiscovery);
