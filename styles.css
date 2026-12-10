@@ -704,3 +704,28 @@ footer .brand span{color:#cbb9ff}
 .monthly-winner-loading p,.monthly-winner-empty p{font-size:12px;color:#81758b}
 .monthly-winner-empty h3{font:24px 'Playfair Display';color:#443450;margin:10px 0 0}
 @media(max-width:650px){.monthly-winner-card{grid-template-columns:1fr}.monthly-runner-ups{border-left:0;border-top:1px solid #e9e0f1}.monthly-award-mark{font-size:8px}.reader-of-month .section-head{align-items:flex-start}}
+
+/* SOLVÉRA HALL OF FAME */
+.hall-of-fame{padding-top:clamp(44px,7vw,84px);padding-bottom:clamp(48px,7vw,90px)}
+.hall-archive{display:grid;gap:23px}
+.hall-month{padding:22px;border:1px solid #e5d9f1;border-radius:21px;background:linear-gradient(145deg,#fff,#faf7ff)}
+.hall-month-heading{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.hall-month-heading .eyebrow{margin:0;color:#7650ad;font-size:10px;letter-spacing:1.4px;white-space:nowrap}
+.hall-month-line{height:1px;flex:1;background:#e9e0f1}
+.hall-month-count{font-size:8px;color:#91849b;letter-spacing:1px;white-space:nowrap}
+.hall-winners{display:grid;gap:7px}
+.hall-winner{display:flex;align-items:center;gap:11px;padding:12px;border-radius:14px;background:#fff;border:1px solid #f0eaf5}
+.hall-rank-1{background:linear-gradient(100deg,#f8f0ff,#fffaf0);border-color:#e6d6f7}
+.hall-medal{width:25px;text-align:center;font-size:17px}
+.hall-avatar{width:37px;height:37px;display:grid;place-items:center;border-radius:13px;background:#eee6fa;font-size:19px}
+.hall-person{flex:1;min-width:0}
+.hall-person b,.hall-person small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hall-person b{font-size:12px;color:#40334b}
+.hall-person small{font-size:9px;color:#8b8191;margin-top:2px}
+.hall-winner>strong{font-size:12px;color:#7650ad;white-space:nowrap}
+.hall-winner>strong small{font-size:8px;letter-spacing:1px}
+.hall-empty{min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;border:1px dashed #dfd1ee;border-radius:20px;background:#faf7ff}
+.hall-empty>span{font-size:34px}
+.hall-empty h3{font:24px 'Playfair Display';color:#443450;margin:10px 0 4px}
+.hall-empty p{font-size:12px;color:#81758b;max-width:340px;line-height:1.6}
+@media(max-width:560px){.hall-month{padding:15px}.hall-month-count{font-size:7px}.hall-winner{gap:8px;padding:10px}.hall-person b{font-size:11px}}
