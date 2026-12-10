@@ -66,6 +66,15 @@
    return '<article class="public-reader-badge"><span class="public-reader-badge-icon">'+esc(b.icon)+'</span><span><strong>'+esc(b.title)+'</strong><small>'+esc(b.description)+'</small></span></article>';
   }).join("")||'<span class="member-no-genres">Their first SOLVÉRA achievement is still waiting to be unlocked.</span>';
 
+
+  const {data:publicStreak}=await sb.from("reader_streaks").select("current_streak,longest_streak").eq("user_id",p.id).maybeSingle();
+  if(publicStreak){
+   const streakCard=document.createElement("section");
+   streakCard.className="member-shelf member-shelf-v2 member-public-streak";
+   streakCard.innerHTML='<div class="public-streak-flame">🔥</div><p class="eyebrow">A LITTLE CONSISTENCY GOES A LONG WAY</p><h2>Streak <em>milestones.</em></h2><div class="public-streak-stats"><span><b>'+Number(publicStreak.current_streak||0)+'</b><small>current days</small></span><span><b>'+Number(publicStreak.longest_streak||0)+'</b><small>personal best</small></span></div><p>Just their streak milestones — never their reading dates, books or chapters.</p>';
+   root.appendChild(streakCard);
+  }
+
   const follow=document.querySelector("#followButton");
   if(follow)follow.addEventListener("click",async()=>{
    follow.disabled=true;follow.textContent="One moment…";
