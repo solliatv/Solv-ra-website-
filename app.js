@@ -355,3 +355,25 @@ if(window.solveraSupabase){refreshAuth();}
  window.addEventListener("solvera-auth-changed",load);
  load();
 })();
+
+/* SOLVÉRA MONTHLY READER SPOTLIGHT — only public profiles, challenge points only */
+(()=>{
+ const client=window.solveraSupabase,root=document.getElementById("monthlyReaderSpotlight");
+ if(!client||!root)return;
+ const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const monthLabel=new Intl.DateTimeFormat("en",{month:"long",year:"numeric",timeZone:"Africa/Lagos"}).format(new Date());
+ const render=rows=>{
+  if(!rows?.length){root.innerHTML='<div class="monthly-winner-empty"><span>💜</span><h3>The spotlight is waiting.</h3><p>Play this month’s Daily Playground challenges. Your name could be here next!</p></div>';return;}
+  const winner=rows[0];
+  root.innerHTML='<div class="monthly-winner-main"><div class="monthly-crown">👑</div><div class="monthly-avatar-ring"><span>'+escapeHTML(winner.avatar_emoji||"💜")+'</span></div><p class="eyebrow">THIS MONTH’S READER OF THE MONTH</p><h3>'+escapeHTML(winner.display_name||"SOLVÉRA reader")+'</h3><p class="monthly-username">'+(winner.username?'@'+escapeHTML(winner.username):'A SOLVÉRA reader')+'</p><div class="monthly-points">'+Number(winner.points)+' <small>PLAYGROUND POINTS</small></div><span class="monthly-month-label">'+escapeHTML(monthLabel)+'</span></div><div class="monthly-runner-ups"><p class="eyebrow">ALSO SHINING THIS MONTH</p>'+rows.slice(1).map((row,i)=>'<div class="monthly-runner-row"><span>'+(i===0?'🥈':'🥉')+'</span><span class="monthly-runner-avatar">'+escapeHTML(row.avatar_emoji||"💜")+'</span><b>'+escapeHTML(row.display_name||"SOLVÉRA reader")+'</b><strong>'+Number(row.points)+' pts</strong></div>').join("")+'</div>';
+ };
+ const load=async()=>{
+  root.innerHTML='<div class="monthly-winner-loading"><span>👑</span><p>Finding this month’s shining readers…</p></div>';
+  const {data,error}=await client.rpc("get_monthly_reader_spotlight");
+  if(error){root.innerHTML='<div class="monthly-winner-empty"><span>✨</span><h3>The spotlight is taking a little break.</h3><p>Please check back soon.</p></div>';console.warn("Monthly reader spotlight:",error.message);return;}
+  render(data||[]);
+ };
+ load();
+ window.addEventListener("solvera-auth-changed",load);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)load();});
+})();
