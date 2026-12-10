@@ -7,13 +7,14 @@
  if(!host)return;
  const wrap=document.createElement("div");
  wrap.className="notification-wrap";
- wrap.innerHTML='<button class="notification-bell" id="notificationBell" type="button" aria-label="Notifications" aria-expanded="false" title="Notifications"><span aria-hidden="true">♧</span><i id="notificationCount" hidden></i></button><section class="notification-popover" id="notificationPopover" hidden><div class="notification-heading"><div><small>YOUR SOLVÉRA WORLD</small><h3>Notifications</h3></div><button id="notificationClose" type="button" aria-label="Close notifications">×</button></div><div id="notificationList" class="notification-list"><p class="notification-empty">Loading your updates…</p></div></section>';
+ wrap.innerHTML='<button class="notification-bell" id="notificationBell" type="button" aria-label="Notifications" aria-expanded="false" title="Notifications"><span aria-hidden="true">♧</span><i id="notificationCount" hidden></i></button><section class="notification-popover" id="notificationPopover" hidden><div class="notification-heading"><div><small>YOUR SOLVÉRA WORLD</small><h3>Notifications</h3></div><div class="notification-heading-actions"><button id="notificationMarkAll" type="button">Mark all read</button><button id="notificationClose" type="button" aria-label="Close notifications">×</button></div></div><div id="notificationList" class="notification-list"><p class="notification-empty">Loading your updates…</p></div></section>';
  host.append(wrap);
- const bell=wrap.querySelector("#notificationBell"),popover=wrap.querySelector("#notificationPopover"),list=wrap.querySelector("#notificationList"),count=wrap.querySelector("#notificationCount");
+ const bell=wrap.querySelector("#notificationBell"),popover=wrap.querySelector("#notificationPopover"),list=wrap.querySelector("#notificationList"),count=wrap.querySelector("#notificationCount"),markAll=wrap.querySelector("#notificationMarkAll");
  let user=null,channel=null,busy=false,refreshTimer=null;
  const close=()=>{popover.hidden=true;bell.setAttribute("aria-expanded","false");};
  bell.addEventListener("click",()=>{const opening=popover.hidden;popover.hidden=!opening;bell.setAttribute("aria-expanded",String(opening));if(opening)load();});
  wrap.querySelector("#notificationClose").addEventListener("click",close);
+ markAll.addEventListener("click",markEverythingRead);
  document.addEventListener("click",event=>{if(!wrap.contains(event.target))close();});
  async function load(){
   if(!user||busy)return;
@@ -23,6 +24,7 @@
   if(error){list.innerHTML='<p class="notification-empty">Your updates could not load right now. Please try again.</p>';return;}
   const rows=data||[],unread=rows.filter(row=>!row.read_at).length;
   count.hidden=unread===0;count.textContent=unread>9?"9+":String(unread);
+  markAll.disabled=unread===0;
   if(!rows.length){list.innerHTML='<div class="notification-empty"><span>✦</span><b>All quiet for now.</b><p>When someone follows you, you’ll see it here.</p></div>';return;}
   const actorIds=[...new Set(rows.map(row=>row.actor_id).filter(Boolean))];
   let people=[];
@@ -52,6 +54,14 @@
     if(link)window.location.href=link.href;
    });
   });
+ }
+ async function markEverythingRead(){
+  if(!user||markAll.disabled)return;
+  markAll.disabled=true;markAll.textContent="Saving…";
+  const {error}=await client.from("notifications").update({read_at:new Date().toISOString()}).eq("recipient_id",user.id).is("read_at",null);
+  markAll.textContent="Mark all read";
+  if(error){markAll.disabled=false;list.insertAdjacentHTML("afterbegin",'<p class="notification-action-error" role="status">Could not mark updates as read. Please try again.</p>');return;}
+  await load();
  }
  async function setUser(nextUser){
   if(channel){await client.removeChannel(channel);channel=null;}
