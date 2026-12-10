@@ -66,7 +66,7 @@ async function updateEpisode(id,status){
 }
 async function scheduleEpisode(id){
  if(!founder)return;
- const input=queue.querySelector('[data-schedule-input="'+id+'"]');
+ const input=document.querySelector('[data-schedule-input="'+id+'"]');
  if(!input||!input.value){toast("Choose a release date and time first.");return;}
  const release=new Date(input.value);
  if(Number.isNaN(release.getTime())||release<=new Date()){toast("Choose a future release time.");return;}
