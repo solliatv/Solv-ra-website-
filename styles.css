@@ -627,3 +627,20 @@ footer .brand span{color:#cbb9ff}
 .streak-milestones{display:flex;gap:8px;flex-wrap:wrap}
 .streak-milestones span{padding:7px 10px;border-radius:99px;background:#eee7fa;color:#6948a2;font-size:9px;font-weight:600}
 @media(max-width:700px){.account-streak{margin:0 7vw 22px}.streak-week{gap:5px}.streak-day{padding:8px 2px}.streak-day b{width:24px;height:24px}}
+
+/* SOLVÉRA streak milestone celebration */
+.streak-celebration-overlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:#1b132bd9;backdrop-filter:blur(7px);animation:streakFadeIn .25s ease both}
+.streak-celebration-card{position:relative;overflow:hidden;width:min(100%,430px);padding:42px 30px 30px;text-align:center;border:1px solid #d9c5ff;border-radius:28px;background:radial-gradient(circle at 50% 0,#f0e6ff,#fffdf9 60%);box-shadow:0 25px 90px #10091c80;animation:streakPop .45s cubic-bezier(.2,.9,.25,1.2) both}
+.streak-celebration-icon{position:relative;z-index:1;width:92px;height:92px;margin:0 auto 18px;display:grid;place-items:center;border-radius:30px;background:linear-gradient(145deg,#eee1ff,#fff2d7);box-shadow:0 8px 28px #8761b52c;font-size:53px;animation:streakFloat 2.4s ease-in-out infinite}
+.streak-celebration-card .eyebrow{position:relative;z-index:1;color:#805bb8;font-size:9px;letter-spacing:2px}
+.streak-celebration-card h2{position:relative;z-index:1;margin:8px 0 10px;color:#38264c;font:32px 'Playfair Display',serif}
+.streak-celebration-card>p:not(.eyebrow){position:relative;z-index:1;max-width:310px;margin:0 auto;color:#776b80;font-size:13px;line-height:1.7}
+.streak-celebration-days{position:relative;z-index:1;display:inline-block;margin:20px 0;padding:9px 17px;border:1px solid #e4d4fa;border-radius:99px;background:#f3ecff;color:#7048a8;font-size:10px;font-weight:800;letter-spacing:1.4px}
+.streak-celebration-close{position:relative;z-index:1;display:block;width:100%;padding:14px;border:0;border-radius:13px;background:#7951b5;color:#fff;font:600 12px 'DM Sans',sans-serif;cursor:pointer}
+.streak-celebration-close:hover{background:#624092}
+.streak-confetti{position:absolute;inset:0;pointer-events:none;color:#a47bda}
+.streak-confetti i{position:absolute;font-style:normal;animation:streakSparkle 2.2s ease-in-out infinite}
+.streak-confetti i:nth-child(1){top:12%;left:12%;font-size:24px}.streak-confetti i:nth-child(2){top:20%;right:13%;font-size:19px;animation-delay:.4s}.streak-confetti i:nth-child(3){top:49%;left:7%;font-size:17px;animation-delay:.8s}.streak-confetti i:nth-child(4){top:58%;right:8%;font-size:25px;animation-delay:.2s}.streak-confetti i:nth-child(5){top:78%;left:19%;font-size:15px;animation-delay:1s}.streak-confetti i:nth-child(6){top:74%;right:21%;font-size:17px;animation-delay:.6s}.streak-confetti i:nth-child(7){top:34%;left:23%;font-size:12px;animation-delay:1.2s}.streak-confetti i:nth-child(8){top:38%;right:23%;font-size:12px;animation-delay:.9s}
+.streak-celebration-overlay.is-closing{animation:streakFadeOut .2s ease both}
+@keyframes streakFadeIn{from{opacity:0}to{opacity:1}}@keyframes streakFadeOut{to{opacity:0}}@keyframes streakPop{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes streakFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}@keyframes streakSparkle{0%,100%{opacity:.35;transform:scale(.75) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(25deg)}}
+@media(prefers-reduced-motion:reduce){.streak-celebration-overlay,.streak-celebration-card,.streak-celebration-icon,.streak-confetti i{animation:none}}
