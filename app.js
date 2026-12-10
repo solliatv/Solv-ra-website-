@@ -266,3 +266,50 @@ if(window.solveraSupabase){refreshAuth();}
  $("#quizArea")?.addEventListener("click",e=>{if(e.target.closest("#retryQuiz"))return;setTimeout(()=>{const result=$("#quizArea")?.querySelector("strong");if(result&&!$("#quizArea")?.querySelector("[data-answer]")){const k="solvera-passport-quiz-"+today();if(!localStorage.getItem(k)){localStorage.setItem(k,"1");award(10,"Personality quiz");}}},0);});
  render();
 })();
+
+
+/* SOLVÉRA Passport cloud sync: private per-account progress across devices */
+(()=>{
+ const KEY="solvera-passport-v1",client=window.solveraSupabase;
+ if(!client)return;
+ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{xp:0,streak:0,lastDay:"",activities:0,earned:[],history:[]};}catch{return {xp:0,streak:0,lastDay:"",activities:0,earned:[],history:[]};}};
+ const paint=s=>{
+  const levels=[["Curious Beginner",0],["Page Explorer",100],["Story Seeker",250],["Plot Enthusiast",500],["SOLVÉRA Regular",900],["Legend in the Library",1500]];
+  const idx=Math.max(0,levels.findLastIndex(x=>s.xp>=x[1])),level=levels[idx],next=levels[idx+1];
+  const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  put("passportLevel",level[0]);put("passportXP",s.xp+" XP");put("passportStreak",s.streak);put("passportActivities",s.activities);put("passportBadges",s.earned.length);
+  put("passportNext",next?(next[1]-s.xp)+" XP until "+next[0]:"You've reached the top tier. Icon behaviour.");
+  put("passportProgressLabel",next?(s.xp-level[1])+" / "+(next[1]-level[1])+" XP to next level":"MAX LEVEL");
+  const bar=document.getElementById("passportProgress");if(bar)bar.style.width=(next?Math.max(0,Math.min(100,(s.xp-level[1])/(next[1]-level[1])*100)):100)+"%";
+  const check=document.getElementById("dailyCheckin");if(check){const done=s.lastDay===new Date().toLocaleDateString("en-CA");check.disabled=done;check.textContent=done?"Collected ✓":"Claim 10 XP ↗";}
+  const shelf=document.getElementById("passportBadgeShelf");if(shelf){const defs=[["first","✦ First steps"],["word","✍ Word wizard"],["streak","🔥 Three-day spark"],["explorer","🧭 Curious explorer"]];shelf.innerHTML=defs.map(([id,label])=>s.earned.includes(id)?"<span class='badge-earned'>"+label+"</span>":"<span class='badge-locked'>"+label+" · locked</span>").join("");}
+ };
+ let syncing=false;
+ async function sync(){
+  if(syncing)return;syncing=true;
+  try{
+   const {data:{user}}=await client.auth.getUser();if(!user)return;
+   let local=read();
+   const {data:cloud,error}=await client.from("reader_game_progress").select("xp,streak,last_checkin,activities,earned_badges").eq("user_id",user.id).maybeSingle();
+   if(error)throw error;
+   if(cloud){
+    const cloudDay=cloud.last_checkin||"",localDay=local.lastDay||"";
+    local.xp=Math.max(local.xp||0,cloud.xp||0);
+    local.activities=Math.max(local.activities||0,cloud.activities||0);
+    local.earned=[...new Set([...(local.earned||[]),...(cloud.earned_badges||[])])];
+    if(cloudDay>localDay){local.lastDay=cloudDay;local.streak=cloud.streak||0;}
+    else if(localDay>cloudDay){/* keep the newer local check-in */}
+    else local.streak=Math.max(local.streak||0,cloud.streak||0);
+   }
+   localStorage.setItem(KEY,JSON.stringify(local));paint(local);
+   const payload={user_id:user.id,xp:local.xp||0,streak:local.streak||0,last_checkin:local.lastDay||null,activities:local.activities||0,earned_badges:local.earned||[],updated_at:new Date().toISOString()};
+   const {error:saveError}=await client.from("reader_game_progress").upsert(payload,{onConflict:"user_id"});
+   if(saveError)throw saveError;
+  }catch(error){console.warn("SOLVÉRA passport sync:",error.message||error);}
+  finally{syncing=false;}
+ }
+ window.solveraSyncPassport=sync;
+ window.addEventListener("solvera-auth-changed",sync);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync();});
+ sync();
+})();
