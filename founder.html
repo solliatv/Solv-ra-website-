@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171026">
+<meta name="robots" content="noindex,nofollow">
+<title>Founder Studio · SOLVÉRA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="founder.css">
+</head>
+<body>
+<div id="loginGate" class="gate">
+ <div class="gate-card">
+  <a class="wordmark" href="index.html">SOLVÉRA<span>FOUNDER STUDIO</span></a>
+  <div class="gate-orb">✦</div>
+  <p class="eyebrow">THE BACKSTAGE KEY</p><h1>Your world.<br><em>Your control.</em></h1>
+  <p class="muted">Sign in with your SOLVÉRA founder account. Access is checked against the private founder registry before any dashboard data is loaded.</p>
+  <form id="loginForm">
+   <label for="loginEmail">Founder email</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="you@example.com">
+   <label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password">
+   <button class="primary wide" id="loginButton">Enter Founder Studio <span>↗</span></button>
+  </form>
+  <p id="loginMessage" class="message" role="status"></p>
+  <small class="gate-foot">Private access · Never share your password · <a href="index.html">Back to SOLVÉRA</a></small>
+ </div>
+</div>
+<div id="app" class="app hidden">
+ <aside class="sidebar">
+  <a class="wordmark" href="founder.html">SOLVÉRA<span>FOUNDER STUDIO</span></a>
+  <div class="founder-chip"><div class="chip-icon">✦</div><div><b>Founder space</b><small>Backstage access</small></div><span class="online"></span></div>
+  <p class="nav-label">YOUR CONTROL ROOM</p>
+  <nav id="sideNav">
+   <button class="nav-item active" data-section="overview"><span>⌂</span> Overview</button>
+   <button class="nav-item" data-section="readers"><span>♡</span> Readers</button>
+   <button class="nav-item" data-section="discussions"><span>☷</span> Community posts</button>
+   <button class="nav-item" data-section="comments"><span>↳</span> Comments</button>
+   <button class="nav-item" data-section="reports"><span>⚑</span> Reports <i id="reportBadge"></i></button>
+   <button class="nav-item" data-section="applications"><span>✎</span> Writer applications</button>
+   <button class="nav-item" data-section="library"><span>▤</span> Story library</button>
+   <button class="nav-item" data-section="awards"><span>✧</span> Awards & streaks</button>
+   <button class="nav-item" data-section="analytics"><span>▥</span> Insights</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="privacy-note"><span>♡</span><div><b>Privacy matters</b><small>Private reading history stays private. Passwords are never visible here.</small></div></div><button id="signOut" class="signout">↪ Sign out</button></div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><div><p class="eyebrow" id="sectionEyebrow">YOUR PRIVATE BACKSTAGE</p><h1 id="sectionTitle">Good evening, Founder <span>✦</span></h1></div><div class="top-actions"><span class="secure-pill"><i></i> Founder verified</span><button id="refreshAll" class="icon-button" title="Refresh data">↻</button><div class="founder-avatar">S.</div></div></header>
+  <div id="notice" class="notice hidden" role="status"></div>
+  <section id="overview" class="panel-section active">
+   <div class="welcome-banner"><div><p class="eyebrow">BEHIND EVERY GOOD STORY</p><h2>You're building a <em>little universe.</em></h2><p>Here's what's happening across SOLVÉRA. Your readers see the story; you get the backstage view.</p></div><div class="banner-star">✦</div></div>
+   <div class="stats-grid">
+    <article class="stat-card"><span class="stat-icon">♡</span><small>REGISTERED READERS</small><strong id="statReaders">—</strong><span class="stat-foot">Community accounts</span></article>
+    <article class="stat-card"><span class="stat-icon">▤</span><small>STORIES</small><strong id="statStories">—</strong><span class="stat-foot">Across every status</span></article>
+    <article class="stat-card"><span class="stat-icon">☷</span><small>COMMUNITY POSTS</small><strong id="statPosts">—</strong><span class="stat-foot">Public and member posts</span></article>
+    <article class="stat-card"><span class="stat-icon">⚑</span><small>OPEN REPORTS</small><strong id="statReports">—</strong><span class="stat-foot">Waiting for a review</span></article>
+   </div>
+   <div class="content-grid"><article class="surface"><div class="surface-head"><div><p class="eyebrow">NEEDS YOUR ATTENTION</p><h3>Your backstage queue</h3></div><span class="surface-spark">✦</span></div><div id="queueList" class="queue-list"><p class="muted">Loading your queue…</p></div></article>
+   <article class="surface"><div class="surface-head"><div><p class="eyebrow">QUICK ACCESS</p><h3>Jump right in</h3></div></div><div class="quick-grid"><button data-jump="library"><b>＋</b><span>Upload a story</span></button><button data-jump="comments"><b>☷</b><span>Check comments</span></button><button data-jump="readers"><b>♡</b><span>View readers</span></button><button data-jump="reports"><b>⚑</b><span>Review reports</span></button></div></article></div>
+   <article class="surface activity-surface"><div class="surface-head"><div><p class="eyebrow">THE LATEST</p><h3>Recent community activity</h3></div><button class="text-action" data-jump="discussions">View community ↗</button></div><div id="recentActivity" class="activity-list"><p class="muted">Loading activity…</p></div></article>
+  </section>
+  <section id="readers" class="panel-section"><div class="section-intro"><div><p class="eyebrow">THE PEOPLE MAKING THIS PLACE</p><h2>Your readers</h2><p>See member profiles and account join dates. Personal reading progress and private reading history are intentionally not shown.</p></div></div><div class="toolbar"><input id="readerSearch" class="search" placeholder="Search name or username…"><span id="readerCount" class="count-label"></span></div><div id="readerTable" class="surface table-wrap"><p class="muted">Loading readers…</p></div></section>
+  <section id="discussions" class="panel-section"><div class="section-intro"><div><p class="eyebrow">THE CIRCLE</p><h2>Community posts</h2><p>Review posts, check visibility and remove content that breaks community guidelines.</p></div></div><div class="toolbar"><input id="discussionSearch" class="search" placeholder="Search posts…"></div><div id="discussionTable" class="surface table-wrap"></div></section>
+  <section id="comments" class="panel-section"><div class="section-intro"><div><p class="eyebrow">THE CONVERSATION</p><h2>Comments</h2><p>Keep conversations welcoming. Search, review and moderate comments.</p></div></div><div class="toolbar"><input id="commentSearch" class="search" placeholder="Search comment text…"></div><div id="commentTable" class="surface table-wrap"></div></section>
+  <section id="reports" class="panel-section"><div class="section-intro"><div><p class="eyebrow">COMMUNITY CARE</p><h2>Reports & safety</h2><p>Handle reports with care. Mark items as reviewing, resolved or dismissed.</p></div></div><div id="reportTable" class="surface table-wrap"></div></section>
+  <section id="applications" class="panel-section"><div class="section-intro"><div><p class="eyebrow">NEW VOICES</p><h2>Writer applications</h2><p>Review submissions and welcome new contributors to SOLVÉRA.</p></div></div><div id="applicationTable" class="surface table-wrap"></div></section>
+  <section id="library" class="panel-section"><div class="section-intro"><div><p class="eyebrow">THE STORY SHELVES</p><h2>Story library</h2><p>Create story records and manage drafts, reviews and publication. Chapters can be managed after a story exists.</p></div></div>
+   <div class="library-layout"><form id="storyForm" class="surface editor-form"><div class="surface-head"><div><p class="eyebrow">ADD TO THE SHELVES</p><h3>Upload a story</h3></div><span class="surface-spark">✧</span></div><label>Story title<input name="title" required maxlength="160" placeholder="Give your story a name"></label><label>URL slug<input name="slug" required pattern="[a-z0-9-]+" placeholder="my-story-title"></label><label>Genre<input name="genre" placeholder="Mystery, romance, fantasy…"></label><label>Format<select name="format"><option value="series">Series</option><option value="complete">Complete story</option></select></label><label>Short synopsis<textarea name="synopsis" rows="3" placeholder="What is this story about?"></textarea></label><label>Cover image URL<input name="cover_url" type="url" placeholder="https://…"></label><button class="primary">Save as draft ↗</button><p class="muted tiny">New uploads start as drafts. You choose when they are ready for readers.</p></form><div class="surface"><div class="surface-head"><div><p class="eyebrow">ALL YOUR STORIES</p><h3>Library status</h3></div></div><div id="storyTable"></div></div></div>
+  </section>
+  <section id="awards" class="panel-section"><div class="section-intro"><div><p class="eyebrow">CELEBRATE THE GOOD</p><h2>Awards & streaks</h2><p>Review nominations, celebrate community kindness and see streak participation only in aggregate.</p></div></div><div class="stats-grid compact"><article class="stat-card"><small>SHARED STREAK RECORDS</small><strong id="streakCount">—</strong><span class="stat-foot">Only readers who opted in</span></article><article class="stat-card"><small>AWARD NOMINATIONS</small><strong id="nominationCount">—</strong><span class="stat-foot">All statuses</span></article></div><div id="nominationTable" class="surface table-wrap"></div><div class="surface award-winners"><div class="surface-head"><div><p class="eyebrow">THE LITTLE CEREMONY</p><h3>Announce a winner</h3></div></div><form id="winnerForm" class="winner-form"><label>Reader username<input name="username" required placeholder="reader_username"></label><label>Award category<select name="category"><option value="kindness">Kindness</option><option value="thoughtful-reviewer">Thoughtful reviewer</option><option value="creative-voice">Creative voice</option><option value="welcoming-reader">Welcoming reader</option><option value="community-spark">Community spark</option></select></label><label>Announcement<input name="announcement" maxlength="300" value="Thank you for making SOLVÉRA a warmer, more creative community."></label><button class="primary">Save award winner ↗</button></form><p class="muted tiny">This saves the winner record. The public reveal/celebration can be triggered separately once the ceremony flow is connected.</p></div></section>
+  <section id="analytics" class="panel-section"><div class="section-intro"><div><p class="eyebrow">THE BIG PICTURE</p><h2>Insights</h2><p>Useful community and content totals, without exposing individual reading habits.</p></div></div><div class="stats-grid"><article class="stat-card"><small>PROFILES</small><strong id="analyticsReaders">—</strong></article><article class="stat-card"><small>PUBLISHED STORIES</small><strong id="analyticsPublished">—</strong></article><article class="stat-card"><small>COMMENTS</small><strong id="analyticsComments">—</strong></article><article class="stat-card"><small>READING STREAKS</small><strong id="analyticsStreaks">—</strong></article></div><article class="surface"><p class="eyebrow">A NOTE ON PRIVACY</p><h3>People first, always.</h3><p class="muted">This studio does not display passwords, private messages, individual reading histories, saved books or reading-progress timelines. Streaks are shown only as a community-wide count here; public sharing remains each reader's choice.</p></article></section>
+  <footer class="main-footer">SOLVÉRA FOUNDER STUDIO <span>Built with care · Private backstage access</span></footer>
+ </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-client.js"></script><script src="founder.js"></script>
+</body></html>
