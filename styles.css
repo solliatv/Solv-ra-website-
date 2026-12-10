@@ -435,6 +435,7 @@ footer .brand span{color:#cbb9ff}
 .notification-heading small{font-size:9px;letter-spacing:1.5px;color:#8869b3}
 .notification-heading h3{font:22px 'Playfair Display';margin:2px 0 0}
 .notification-heading button{border:0;background:none;font-size:24px;color:#806a9d;cursor:pointer}
+.notification-heading-actions{display:flex;align-items:center;gap:10px}.notification-heading-actions #notificationMarkAll{font:600 10px "DM Sans";font-size:10px;padding:7px 9px;border:1px solid #e8def5;border-radius:99px;color:#6d48a6;background:#faf7ff;white-space:nowrap}.notification-heading-actions #notificationMarkAll:disabled{opacity:.45;cursor:default}.notification-action-error{font-size:11px;color:#a43d58;padding:8px 4px}
 .notification-list{padding:4px 14px}
 .notification-empty{text-align:center;padding:28px 14px;color:#847a8d;font-size:12px}
 .notification-empty span{display:block;font-size:25px;color:#9870d0}
