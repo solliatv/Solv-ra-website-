@@ -114,3 +114,52 @@ if(window.solveraSupabase){refreshAuth();}
  function submit(){if(solved)return;const answer=guess.value.trim().toUpperCase().replace(/\s+/g,"");if(!answer){feedback.textContent="Type your guess first.";return;}if(answer===puzzles[current].word){solved=true;feedback.textContent="You got it! That's "+puzzles[current].word+". ✨";guess.disabled=true;check.disabled=true;}else feedback.textContent="Not quite. Try again — you've got this!";}
  check.addEventListener("click",submit);guess.addEventListener("keydown",e=>{if(e.key==="Enter")submit()});next.addEventListener("click",newPuzzle);newPuzzle();
 })();
+
+
+/* SOLVÉRA Passport — local reader XP, daily check-ins and earned badges */
+(()=>{
+ const KEY="solvera-passport-v1";
+ const today=()=>new Date().toLocaleDateString("en-CA");
+ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{xp:0,streak:0,lastDay:"",activities:0,earned:[],history:[]}}catch{return {xp:0,streak:0,lastDay:"",activities:0,earned:[],history:[]}}};
+ let state=read();
+ const levels=[{name:"Curious Beginner",min:0},{name:"Page Explorer",min:100},{name:"Story Seeker",min:250},{name:"Plot Enthusiast",min:500},{name:"SOLVÉRA Regular",min:900},{name:"Legend in the Library",min:1500}];
+ const badgeInfo=[["first","✦ First steps","Earn your first 25 XP"],["word","✍ Word wizard","Solve a word scramble"],["streak","🔥 Three-day spark","Check in three days in a row"],["explorer","🧭 Curious explorer","Complete three activities"]];
+ const $=s=>document.querySelector(s);
+ function save(){localStorage.setItem(KEY,JSON.stringify(state));render();}
+ function award(points,activity){state.xp+=points;state.activities++;state.history.push({day:today(),activity});state.history=state.history.slice(-30);if(state.xp>=25&&!state.earned.includes("first"))state.earned.push("first");if(state.activities>=3&&!state.earned.includes("explorer"))state.earned.push("explorer");save();}
+ window.solveraAwardXP=(points,activity)=>award(points,activity||"A little adventure");
+ function render(){
+  const level=[...levels].reverse().find(x=>state.xp>=x.min)||levels[0],idx=levels.indexOf(level),next=levels[idx+1],floor=level.min,ceiling=next?.min||level.min+500,progress=next?Math.max(0,Math.min(100,(state.xp-floor)/(ceiling-floor)*100)):100;
+  if($("#passportLevel"))$("#passportLevel").textContent=level.name;
+  if($("#passportNext"))$("#passportNext").textContent=next?(next.min-state.xp)+" XP until "+next.name:"You've reached the top tier. Icon behaviour.";
+  if($("#passportXP"))$("#passportXP").textContent=state.xp+" XP";
+  if($("#passportProgressLabel"))$("#passportProgressLabel").textContent=next?(state.xp-floor)+" / "+(ceiling-floor)+" XP to next level":"MAX LEVEL";
+  if($("#passportProgress"))$("#passportProgress").style.width=progress+"%";
+  if($("#passportStreak"))$("#passportStreak").textContent=state.streak;
+  if($("#passportBadges"))$("#passportBadges").textContent=state.earned.length;
+  if($("#passportActivities"))$("#passportActivities").textContent=state.activities;
+  if($("#passportBadgeShelf"))$("#passportBadgeShelf").innerHTML=badgeInfo.map(([id,label,desc])=>state.earned.includes(id)?"<span class='badge-earned' title='"+desc+"'>"+label+"</span>":"<span class='badge-locked' title='"+desc+"'>"+label+" · locked</span>").join("");
+  const claimed=state.lastDay===today(),button=$("#dailyCheckin");if(button){button.disabled=claimed;button.textContent=claimed?"Collected ✓":"Claim 10 XP ↗";}
+  if($("#checkinMessage"))$("#checkinMessage").textContent=claimed?"You've checked in today. Come back tomorrow to keep your streak going.":"Pop in today and collect 10 XP.";
+ }
+ $("#dailyCheckin")?.addEventListener("click",()=>{
+  if(state.lastDay===today())return;
+  const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);const y=yesterday.toLocaleDateString("en-CA");
+  state.streak=state.lastDay===y?state.streak+1:1;state.lastDay=today();state.xp+=10;state.activities++;
+  if(state.streak>=3&&!state.earned.includes("streak"))state.earned.push("streak");
+  if(state.xp>=25&&!state.earned.includes("first"))state.earned.push("first");
+  if(state.activities>=3&&!state.earned.includes("explorer"))state.earned.push("explorer");
+  state.history.push({day:today(),activity:"Daily check-in"});state.history=state.history.slice(-30);save();
+ });
+ document.addEventListener("click",e=>{
+  if(e.target.closest("#completeChallenge")&&!e.target.closest("#completeChallenge").disabled){
+   const k="solvera-passport-challenge-"+today();if(!localStorage.getItem(k)){localStorage.setItem(k,"1");award(15,"Daily reading challenge");}
+  }
+  if(e.target.closest("#checkWord")){
+   setTimeout(()=>{const f=$("#wordFeedback");if(f?.textContent.startsWith("You got it")){const answer=$("#scrambledWord")?.textContent||"word";const k="solvera-passport-word-"+today()+"-"+answer;if(!localStorage.getItem(k)){localStorage.setItem(k,"1");if(!state.earned.includes("word"))state.earned.push("word");award(10,"Word scramble");}}},0);
+  }
+  if(e.target.closest("#fateChoices [data-ending]")){const k="solvera-passport-fate-"+today();if(!localStorage.getItem(k)){localStorage.setItem(k,"1");award(10,"Choose Your Fate");}}
+ });
+ $("#quizArea")?.addEventListener("click",e=>{if(e.target.closest("#retryQuiz"))return;setTimeout(()=>{const result=$("#quizArea")?.querySelector("strong");if(result&&!$("#quizArea")?.querySelector("[data-answer]")){const k="solvera-passport-quiz-"+today();if(!localStorage.getItem(k)){localStorage.setItem(k,"1");award(10,"Personality quiz");}}},0);});
+ render();
+})();
