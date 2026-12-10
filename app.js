@@ -377,3 +377,20 @@ if(window.solveraSupabase){refreshAuth();}
  window.addEventListener("solvera-auth-changed",load);
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)load();});
 })();
+
+/* SOLVÉRA HALL OF FAME ARCHIVE — reads only the public awards table */
+(()=>{
+ const client=window.solveraSupabase,root=document.getElementById("hallOfFameArchive");
+ if(!client||!root)return;
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const monthName=value=>new Intl.DateTimeFormat("en",{month:"long",year:"numeric",timeZone:"Africa/Lagos"}).format(new Date(value+"T12:00:00+01:00"));
+ const load=async()=>{
+  const {data,error}=await client.from("reader_hall_of_fame").select("month_start,award_rank,display_name,username,avatar_emoji,points").order("month_start",{ascending:false}).order("award_rank",{ascending:true}).limit(60);
+  if(error){root.innerHTML='<div class="hall-empty"><span>✨</span><h3>The archive is resting.</h3><p>Please check back soon.</p></div>';console.warn("Hall of Fame:",error.message);return;}
+  if(!data?.length){root.innerHTML='<div class="hall-empty"><span>🏛️</span><h3>Our first chapter is waiting.</h3><p>At the end of the month, our first champions will be welcomed here.</p></div>';return;}
+  const groups=data.reduce((acc,row)=>{(acc[row.month_start]??=[]).push(row);return acc;},{});
+  root.innerHTML=Object.entries(groups).map(([month,rows])=>'<article class="hall-month"><div class="hall-month-heading"><span class="eyebrow">'+esc(monthName(month))+'</span><span class="hall-month-line"></span><span class="hall-month-count">'+rows.length+' HONOUREE'+(rows.length===1?'':'S')+'</span></div><div class="hall-winners">'+rows.map(row=>'<div class="hall-winner hall-rank-'+Number(row.award_rank)+'"><span class="hall-medal">'+(row.award_rank===1?'👑':row.award_rank===2?'🥈':'🥉')+'</span><span class="hall-avatar">'+esc(row.avatar_emoji||'💜')+'</span><div class="hall-person"><b>'+esc(row.display_name||'SOLVÉRA reader')+'</b><small>'+(row.username?'@'+esc(row.username):'SOLVÉRA reader')+'</small></div><strong>'+Number(row.points)+' <small>PTS</small></strong></div>').join("")+'</div></article>').join("");
+ };
+ load();
+ window.addEventListener("solvera-auth-changed",load);
+})();
