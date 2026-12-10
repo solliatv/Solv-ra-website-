@@ -67,3 +67,86 @@ footer{flex-wrap:wrap}footer p{font-size:10px;color:#c6b9a6}
 .editor-actions button[data-story="published"],.chapter-control button{background:var(--ink,#20251f);color:var(--paper,#fff)}
 .chapter-control{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line,#ddd);font-size:13px}
 @media(max-width:700px){.studio-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-create-grid{grid-template-columns:1fr}.studio-wide{grid-column:auto}}
+
+
+/* SOLVERA YOUNG CULTURE REDESIGN — visual refresh */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--ink:#f7f3ff;--paper:#100e18;--cream:#1b1727;--gold:#c5a4ff;--sage:#8b70dc;--muted:#aaa2b8;--line:#332b43;--white:#1a1624}
+body{background:#100e18;color:#f7f3ff;font-family:'DM Sans',sans-serif}
+.announcement{background:#c5a4ff;color:#171020;font-weight:800}
+.announcement a{color:#171020}
+.topbar{background:#100e18;color:#f7f3ff;border-bottom:1px solid #30283d}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:1.5px}
+.brand span{color:#c5a4ff}
+.topbar nav{color:#d8d0e4}
+.topbar nav a:hover,footer a:hover{color:#ff8fb5}
+.hero{background:radial-gradient(ellipse at 82% 30%,#48306b 0,transparent 40%),radial-gradient(ellipse at 12% 85%,#29214a 0,transparent 35%),#100e18;min-height:660px}
+.eyebrow{color:#c5a4ff;letter-spacing:2px}
+.hero h1,h2,.section h2,.feature-copy h2,.voices h2,.about h2{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-2px}
+.hero h1 em,.about h2 em,.feature-copy h2 em,.circle-heading h2 em,.join-section h2 em{color:#ff8fb5}
+.lead,.feature-copy>p:not(.eyebrow),.voices-copy>p:not(.eyebrow){color:#bcb3ca}
+.button{background:#c5a4ff;color:#171020;border-radius:999px;font-weight:800;padding:15px 22px;transition:transform .2s,background .2s}
+.button:hover{background:#ff8fb5;color:#171020;transform:translateY(-2px)}
+.quiet-link{color:#e7ddf6}
+.hero-book{background:linear-gradient(145deg,#b58cf4,#503477 60%,#241b35);border-left:8px solid #1b1427;color:#fff;box-shadow:18px 25px 60px #05030c99}
+.book-top,.hero-book small{color:#eadcff}
+.book-letter{color:#ffb0c8}
+.floating-note{background:#211a30;border:1px solid #594575;color:#f5eaff;border-radius:999px}
+.ticker{background:#c5a4ff;color:#171020;font-weight:800}
+.daily-drop{background:#1b1727;color:#f7f3ff;border-block:1px solid #342a46}
+.daily-drop p:not(.eyebrow){color:#bcb3ca}
+.drop-time{border-color:#55436d}
+.drop-time strong{color:#ff8fb5}
+.section{background:#100e18}
+.section-intro,.library-foot{color:#aaa2b8}
+.searchbox{background:#1a1624;border:1px solid #3a304d;color:#c5a4ff;border-radius:999px}
+.searchbox input{background:transparent;color:#fff}
+.filter{background:#1a1624;border-color:#403450;color:#e7def3;border-radius:999px}
+.filter.active,.filter:hover{background:#c5a4ff;color:#171020;border-color:#c5a4ff}
+.story-card{background:linear-gradient(155deg,#241c32,#17131f);border:1px solid #40324f;border-radius:18px;color:#f7f3ff;min-height:290px}
+.story-card:nth-child(2){background:linear-gradient(155deg,#2d1e35,#17131f)}
+.story-card:nth-child(3){background:linear-gradient(155deg,#1d2d35,#17131f)}
+.story-card h3,.story-info h3{font-family:'Space Grotesk',sans-serif;font-weight:700}
+.story-card p{color:#bcb3ca}
+.story-card button,.story-info .text-button{color:#ff9fbd;border-color:#ff8fb5}
+.feature-story{background:#1b1727;color:#f7f3ff}
+.feature-visual{background:radial-gradient(circle at 50% 45%,#8a5cc2,#281b3d 72%)}
+.feature-copy>p:not(.eyebrow){color:#c2b8d1}
+.feature-meta{border-color:#493b5b;color:#d4c2f0}
+.circle-promo{background:linear-gradient(125deg,#4a2e68,#21172e);color:#fff}
+.community-preview{background:#171321;color:#f7f3ff;border:1px solid #59446d;border-radius:18px}
+.preview-top,.preview-post{border-color:#3b304b}
+.preview-post p{color:#c3b8d2}
+.preview-post h3{font-family:'Space Grotesk',sans-serif}
+.preview-compose{background:#282035;color:#d6cbe3;border-radius:10px}
+.voices{background:#100e18;color:#f7f3ff}
+.paper-card{background:#f7f0ff;color:#20172d;border-radius:8px}
+.ink-circle{background:#44305f}
+.upcoming{background:#171321;color:#f7f3ff}
+.upcoming-grid article{background:#211a2d;border:1px solid #40324f;border-radius:16px}
+.upcoming-grid h3{font-family:'Space Grotesk',sans-serif}
+.upcoming-grid p{color:#bcb3ca}
+.join-section{background:linear-gradient(120deg,#2b1c40,#15111f);color:#fff}
+.join-card{background:#f6efff;color:#21172d;border-radius:20px}
+.join-card h3{font-family:'Space Grotesk',sans-serif}
+.outline-button{border-radius:999px}
+.about{background:#100e18;color:#f7f3ff}
+.about>p:not(.eyebrow){color:#bcb3ca}
+.about-values div{border-color:#3a304b}
+.about-values span{color:#e8def4}
+footer{background:#09080e;color:#f7f3ff;border-top:1px solid #30263d}
+.modal-card{background:#f7f0ff;color:#21172d;border-radius:20px}
+.modal-card h2{font-family:'Space Grotesk',sans-serif}
+.modal-card h2 em{color:#8a5cc2}
+.toast{border:1px solid #5c4776;border-radius:999px}
+.subhero{background:radial-gradient(ellipse at 80% 20%,#39264e,transparent 45%),#100e18}
+.subhero>p:not(.eyebrow){color:#bcb3ca}
+.thread-card,.panel{background:#1a1624;border-color:#3a304d;color:#f7f3ff;border-radius:16px}
+.thread-card>p:not(.thread-by){color:#d0c5df}
+.community-toolbar input,.community-toolbar select,.reply-box textarea,.chapter-editor input,.chapter-editor textarea,.chapter-editor select,.submission textarea{background:#211a2d;color:#f7f3ff;border-color:#493b5b;border-radius:10px}
+.empty-state{background:#211a2d;color:#c5bad4;border-radius:12px}
+.draft-row,.account-item{color:#f7f3ff;border-color:#3a304d}
+.studio-stats .panel,.submission{border-color:#3a304d}
+.chapter-control button,.editor-actions button{border-radius:999px}
+.cover-art{border-radius:12px}
+@media(max-width:600px){.hero{padding-top:48px}.hero h1{letter-spacing:-2px}.story-grid,.upcoming-grid{gap:14px}.story-card{min-height:245px}.announcement{padding:8px 12px}.topbar nav{background:#171321}}
