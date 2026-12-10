@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s),sb=()=>window.solveraSupabase;
-let drafts=[],selected=null,user=null,approvedWriter=false,isFounder=false;
+let drafts=[],selected=null,selectedEpisodeId=null,user=null,approvedWriter=false,isFounder=false;
 const toast=m=>{const t=$("#toast");if(t){t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),4500)}};
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slugify=s=>s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70)+"-"+Math.random().toString(36).slice(2,6);
@@ -64,7 +64,7 @@ function render(){
 function select(id){
  selected=id;const d=drafts.find(x=>x.id===id);if(!d)return;
  $("#chapterDraft").value=id;const last=[...d.chapters].sort((a,b)=>b.episode_number-a.episode_number)[0];
- $("#chapterTitle").value=last?.title||"";$("#chapterBody").value=last?.content||"";
+ selectedEpisodeId=last?.id||null;$("#chapterTitle").value=last?.title||"";$("#chapterBody").value=last?.content||"";
 }
 $("#createDraft")?.addEventListener("click",async()=>{
  if(!user||!approvedWriter){toast("Founder or approved contributor access is required.");return;}
@@ -79,10 +79,9 @@ $("#saveChapter")?.addEventListener("click",async()=>{
  if(!user||!approvedWriter||!selected){toast("Select a story first.");return;}
  const d=drafts.find(x=>x.id===selected),title=$("#chapterTitle").value.trim(),content=$("#chapterBody").value.trim();
  if(!title||!content){toast("Add a chapter title and text.");return;}
- const existing=d.chapters.find(c=>c.title===title);
- const result=existing?await sb().from("episodes").update({title,content}).eq("id",existing.id).eq("story_id",selected):await sb().from("episodes").insert({story_id:selected,episode_number:d.chapters.length+1,title,content,status:"draft"});
+ const result=selectedEpisodeId?await sb().from("episodes").update({title,content}).eq("id",selectedEpisodeId).eq("story_id",selected):await sb().from("episodes").insert({story_id:selected,episode_number:d.chapters.length+1,title,content,status:"draft"});
  if(result.error){toast("Could not save chapter: "+errText(result.error));return;}
- await loadDrafts();toast("Chapter saved to your SOLVÉRA account.");
+ await loadDrafts();select(selected);toast("Chapter saved to your SOLVÉRA account.");
 });
 $("#submitStory")?.addEventListener("click",async()=>{
  if(!user||!approvedWriter||!selected){toast("Select one of your stories first.");return;}
